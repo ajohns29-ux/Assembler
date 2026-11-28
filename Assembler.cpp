@@ -210,10 +210,30 @@ void Assembler::RunProgramInEmulator()
 
 int Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2)
 {
-	// allow opcode to be non case sensitive and determine first part of opcode
+	// allow opcode to be non case sensitive 
 	for( char &c : a_OpCode )
 	{
 		c = tolower(c);		
 	}
+
+	// create array of opcodes and find opcode numeric value
+	static const string opCodeArray[] = {"", "add", "sub", "mult", "div", "", "copy", "read", "write", "b", "bm", "bz", "bp", "halt"}
+	int opCodeNum = 0;
+	
+	for(i = 1, i<=13, i++)
+	{
+		if( a_OpCode == opCodeArray[i] )
+		{
+			opCodeNum = 5;
+		}
+	}
+
+	// if opcode not found, error
+	if( opCodeNum == 0 || opCodeNum == 5 )
+	{
+		
+	}
+
+	
 
 }
