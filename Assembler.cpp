@@ -272,3 +272,5 @@ string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Oper
 	return format("{:0>2}{:0>5}{:0>5}", to_string(opCodeNum), to_string(opOneNum), to_string(opTwoNum) );
 	
 }
+/* 	string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2) */
+
