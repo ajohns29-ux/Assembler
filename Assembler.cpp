@@ -208,7 +208,7 @@ void Assembler::RunProgramInEmulator()
 
 
 
-int Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2)
+string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2)
 {
 	// allow opcode to be non case sensitive 
 	for( char &c : a_OpCode )
