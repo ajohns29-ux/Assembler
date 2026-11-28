@@ -272,3 +272,71 @@ int Instruction::LocationNextInstruction(int a_loc)
 	return a_loc + 1;
 }
 /* int Instruction::LocationNextInstruction( int a_loc ) */
+
+
+
+
+
+
+/**/
+/*
+
+NAME	
+
+	Instruction::FindContents()
+
+SYNOPSIS
+
+	string Instruction::FindContents()
+
+DESRIPTION
+
+	This function determines the contents in machine language of the next instruction.
+
+RETURNS
+
+	Returns the contents of the program as a string.
+
+*/
+/**/
+string Instruction::FindContents()
+{
+
+	
+	
+	// allow opcode to be non case sensitive 
+	for( char &c : m_OpCode )
+	{
+		c = tolower(c);		
+	}
+
+	// create array of opcodes and find opcode numeric value
+	static const string opCodeArray[] = {"dc", "add", "sub", "mult", "div", "", "copy", "read", "write", "b", "bm", "bz", "bp", "halt"}
+	const noOptCode = 14;
+	int opCodeNum = noOptCode;
+	
+	for(i = 0, i <= 13, i++)
+	{
+		if( m_OpCode == opCodeArray[i] )
+		{
+			opCodeNum = 5;
+		}
+	}
+
+	// no op code error
+	if(opCodeNum == 5 || opCodeNum == noOptCode)
+	{
+		
+	}
+
+	// find the location of both operands using symbol table
+	int opOneNum = 0;
+	int opTwoNum = 0;
+
+	m_symtab.LookupSymbol(m_Operand1, opOneNum)
+	m_symtab.LoopupSymbol(m_Operand2, opTwoNum)
+
+	return format("{:0>2}{:0>5}{:0>5}", to_string(opCodeNum), to_string(opOneNum), to_string(opTwoNum) );
+	
+}
+/* 	string Instruction::FindContents() */
