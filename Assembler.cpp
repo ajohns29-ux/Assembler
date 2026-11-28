@@ -116,6 +116,8 @@ void Assembler::PassII()
 
 	int loc = 0;
 
+	cout << format("{:<15}{:^15}{:>15}", "Location", "Contents", "Original Statement") << endl;
+
 	// get each line and parse it
 	for( ; ; )
 	{
@@ -143,8 +145,7 @@ void Assembler::PassII()
 		// insert loc and contents into memory
 		string contents = m_inst.FindContents();
 
-		cout << format() << endl;
-		
+    	cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
 		
 		loc = m_inst.LocationNextInstruction( loc );
 		
