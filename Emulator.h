@@ -18,7 +18,7 @@ class Emulator
     bool insertMemory( int a_location, long long a_contents );
     
     //runs the program recorded in memory
-    bool runProgram( );
+    bool RunProgram( );
     
     
     private:
