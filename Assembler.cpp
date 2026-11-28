@@ -143,7 +143,7 @@ void Assembler::PassII()
 		// determine the contents of the instruction
 		// print loc, contents, line
 		// insert loc and contents into memory
-		string contents = m_inst.FindContents();
+		int contents = m_inst.FindContents();
 
     	cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
 
