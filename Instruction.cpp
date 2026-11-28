@@ -287,7 +287,7 @@ NAME
 
 SYNOPSIS
 
-	int Instruction::FindContents()
+	long long Instruction::FindContents()
 
 DESRIPTION
 
@@ -295,11 +295,11 @@ DESRIPTION
 
 RETURNS
 
-	Returns the contents of the program as a integer.
+	Returns the contents of the program as a long long.
 
 */
 /**/
-int Instruction::FindContents()
+long long Instruction::FindContents()
 {
 	
 	// allow opcode to be non case sensitive 
@@ -339,4 +339,4 @@ int Instruction::FindContents()
 	return stoi(contents);
 	
 }
-/* 	int Instruction::FindContents() */
+/* 	long long Instruction::FindContents() */
