@@ -141,6 +141,9 @@ void Assembler::PassII()
 		// determine the contents of the instruction
 		// print loc, contents, line
 		// insert loc and contents into memory
+		string contents = m_inst.FindContents();
+
+		cout << format() << endl;
 		
 		
 		loc = m_inst.LocationNextInstruction( loc );
