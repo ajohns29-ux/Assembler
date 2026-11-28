@@ -46,7 +46,7 @@ void Assembler::PassI()
     for( ; ; ) 
 	{
         // Read the next line from the source file.
-        string line; 
+        string line = "";
         if( ! m_facc.GetNextLine( line ) ) 
 		{
             // If there are no more lines, we are missing an end statement.
@@ -59,7 +59,10 @@ void Assembler::PassI()
 
         // If this is an end statement, there is nothing left to do in pass I.
         // Pass II will determine if the end is the last statement and report an error if it isn't.
-        if( st == Instruction::ST_End ) return;
+        if( st == Instruction::ST_End )
+		{
+			return;
+		}
 
         // Labels can only be on machine language and assembler language
         // instructions.  So, skip comments.
@@ -107,7 +110,37 @@ RETURNS
 /**/
 void Assembler::PassII()
 {
-	cout << "This is PassII" << endl;
+	// get each line and parse it
+	for( ; ; )
+	{
+		string line = "";
+		if( !m_facc.GetNextLine( line ))
+		{
+			// no more lines to retrieve 
+			return;
+		}
+
+		Instruction::InstructionType st = m_inst.ParseInstruction( line );
+
+		// if instruction is end statment, check if it is actually the last line
+		if( st == Instruction::ST_End )
+		{
+			string nextLine = "";
+			if( m_facc.GetNextLine( nextLine ) )
+			{
+				// record error
+			}
+		}
+
+		// go to next line if the current line is a comment
+		if( st == Instruction::ST_Comment )
+		{
+			continue;
+		}
+
+		
+		
+	}
 }
 /* void Assembler::PassII() */
 
