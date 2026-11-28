@@ -76,11 +76,11 @@ bool Emulator::insertMemory(int a_location, long long a_contents)
 
    NAME
 
-    Emulator::runProgram( )
+    Emulator::RunProgram( )
 
    SYNOPSIS
 
-    bool Emulator::runProgram( )
+    bool Emulator::RunProgram( )
 
    DESRIPTION
 
@@ -92,7 +92,7 @@ bool Emulator::insertMemory(int a_location, long long a_contents)
 
    */
    /**/
-bool Emulator::runProgram()
+bool Emulator::RunProgram()
 {
     // each time the program runs, the location of the first instruction starts at 100
     int loc = 100;
@@ -131,4 +131,4 @@ bool Emulator::runProgram()
         }
     }
 }
-/*   bool Emulator::runProgram( ) */
+/*   bool Emulator::RunProgram( ) */
