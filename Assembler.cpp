@@ -213,6 +213,6 @@ int Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand
 	// determine whether the opcode is a number or not
 	if(a_OpCode[0].isdigit())
 	{
-		int opCodeNum = stoi(a_OpCode);
+		int opInt = stoi(a_OpCode);
 	}
 }
