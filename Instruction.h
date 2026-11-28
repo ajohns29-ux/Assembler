@@ -24,7 +24,7 @@ class Instruction
         // Get location of the next instruction
         int LocationNextInstruction( int a_loc );
 
-	    int FindContents();
+	    long long FindContents();
 
         // To access the label
         inline string &GetLabel( ) {
