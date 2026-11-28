@@ -208,7 +208,7 @@ RETURNS
 /**/
 void Assembler::RunProgramInEmulator()
 {
-	m_emul.RunEmulator();
+	m_emul.RunProgram();
 }
 
 
