@@ -210,9 +210,10 @@ void Assembler::RunProgramInEmulator()
 
 int Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2)
 {
-	// determine whether the opcode is a number or not
-	if(a_OpCode[0].isdigit())
+	// allow opcode to be non case sensitive and determine first part of opcode
+	for( char &c : a_OpCode )
 	{
-		int opInt = stoi(a_OpCode);
+		c = tolower(c);		
 	}
+
 }
