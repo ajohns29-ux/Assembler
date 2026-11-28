@@ -208,7 +208,7 @@ RETURNS
 /**/
 void Assembler::RunProgramInEmulator()
 {
-	cout << "This is RunProgramInEmulator" << endl;
+	m_emul.RunEmulator();
 }
 
 
