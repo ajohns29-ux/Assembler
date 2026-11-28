@@ -204,3 +204,15 @@ void Assembler::RunProgramInEmulator()
 {
 	cout << "This is RunProgramInEmulator" << endl;
 }
+
+
+
+
+int Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2)
+{
+	// determine whether the opcode is a number or not
+	if(a_OpCode[0].isdigit())
+	{
+		int opCodeNum = stoi(a_OpCode);
+	}
+}
