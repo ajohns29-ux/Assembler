@@ -151,6 +151,7 @@ void Assembler::PassII()
 
 
 
+
 /**/
 /*
 
@@ -184,7 +185,7 @@ void Assembler::DisplaySymbolTable()
 
 NAME	
 
-	Assmbler::RunProgrsmInEmulator()
+	Assembler::RunProgrsmInEmulator()
 
 SYNOPSIS
 
@@ -208,6 +209,32 @@ void Assembler::RunProgramInEmulator()
 
 
 
+
+/**/
+/*
+
+NAME	
+
+	Assembler::FindContents()
+
+SYNOPSIS
+
+	string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2)
+
+	a_OpCode -> the opcode of the current instruction
+	a_Operand1 -> the first operand of the current instruction
+	a_Operand2 -> the second operand of the current instruction 
+
+DESRIPTION
+
+	This function emulates the program and allows for the VC1620 to run machine language code.
+
+RETURNS
+
+	No return value
+
+*/
+/**/
 string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Operand2)
 {
 	// allow opcode to be non case sensitive 
@@ -217,10 +244,11 @@ string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Oper
 	}
 
 	// create array of opcodes and find opcode numeric value
-	static const string opCodeArray[] = {"", "add", "sub", "mult", "div", "", "copy", "read", "write", "b", "bm", "bz", "bp", "halt"}
-	int opCodeNum = 0;
+	static const string opCodeArray[] = {"dc", "add", "sub", "mult", "div", "", "copy", "read", "write", "b", "bm", "bz", "bp", "halt"}
+	const noOptCode = 14;
+	int opCodeNum = noOptCode;
 	
-	for(i = 1, i<=13, i++)
+	for(i = 0, i <= 13, i++)
 	{
 		if( a_OpCode == opCodeArray[i] )
 		{
@@ -228,8 +256,8 @@ string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Oper
 		}
 	}
 
-	// if opcode not found, error
-	if( opCodeNum == 0 || opCodeNum == 5 )
+	// no op code error
+	if(opCodeNum == 5 || opCodeNum == noOptCode)
 	{
 		
 	}
@@ -238,6 +266,9 @@ string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Oper
 	int opOneNum = 0;
 	int opTwoNum = 0;
 
-	
+	m_symtab.LookupSymbol(a_Operand1, opOneNum)
+	m_symtab.LoopupSymbol(a_Operand2, opTwoNum)
+
+	return format("{:0>2}{:0>5}{:0>5}", to_string(opCodeNum), to_string(opOneNum), to_string(opTwoNum) );
 	
 }
