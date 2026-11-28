@@ -138,6 +138,11 @@ void Assembler::PassII()
 			}
 		}
 
+		// determine the contents of the instruction
+		// print loc, contents, line
+		// insert loc and contents into memory
+		
+		
 		loc = m_inst.LocationNextInstruction( loc );
 		
 	}
