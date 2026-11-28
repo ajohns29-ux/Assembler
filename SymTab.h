@@ -20,7 +20,7 @@ class SymbolTable
         void DisplaySymbolTable( );
     
         // Lookup a symbol in the symbol table.
-        bool LookupSymbol();
+        bool LookupSymbol( const string &a_symbol, int &a_loc );
     
     private:
     
