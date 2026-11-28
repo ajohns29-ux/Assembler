@@ -147,7 +147,7 @@ void Assembler::PassII()
 
     	cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
 
-		m_emul.
+		m_emul.InsertMemory(loc, contents)
 		
 		loc = m_inst.LocationNextInstruction( loc );
 	}
