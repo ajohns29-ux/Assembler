@@ -287,7 +287,7 @@ NAME
 
 SYNOPSIS
 
-	string Instruction::FindContents()
+	int Instruction::FindContents()
 
 DESRIPTION
 
@@ -295,14 +295,12 @@ DESRIPTION
 
 RETURNS
 
-	Returns the contents of the program as a string.
+	Returns the contents of the program as a integer.
 
 */
 /**/
-string Instruction::FindContents()
+int Instruction::FindContents()
 {
-
-	
 	
 	// allow opcode to be non case sensitive 
 	for( char &c : m_OpCode )
@@ -336,7 +334,9 @@ string Instruction::FindContents()
 	m_symtab.LookupSymbol(m_Operand1, opOneNum)
 	m_symtab.LoopupSymbol(m_Operand2, opTwoNum)
 
-	return format("{:0>2}{:0>5}{:0>5}", to_string(opCodeNum), to_string(opOneNum), to_string(opTwoNum) );
+	string contents = format("{:0>2}{:0>5}{:0>5}", to_string(opCodeNum), to_string(opOneNum), to_string(opTwoNum) );
+
+	return stoi(contents);
 	
 }
-/* 	string Instruction::FindContents() */
+/* 	int Instruction::FindContents() */
