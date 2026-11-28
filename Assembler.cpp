@@ -227,11 +227,11 @@ SYNOPSIS
 
 DESRIPTION
 
-	This function emulates the program and allows for the VC1620 to run machine language code.
+	This function determines the contents in machine language of the next instruction.
 
 RETURNS
 
-	No return value
+	Returns the contents of the program as a string.
 
 */
 /**/
