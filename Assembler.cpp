@@ -234,6 +234,10 @@ string Assembler::FindContents(string a_OpCode, string a_Operand1, string a_Oper
 		
 	}
 
-	
+	// find the location of both operands using symbol table
+	int opOneNum = 0;
+	int opTwoNum = 0;
 
+	
+	
 }
