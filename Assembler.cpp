@@ -135,11 +135,6 @@ void Assembler::PassII()
 			}
 		}
 
-		// go to next line if the current line is a comment
-		if( st == Instruction::ST_Comment )
-		{
-			continue;
-		}
 
 		
 		
