@@ -113,6 +113,9 @@ RETURNS
 /**/
 void Assembler::PassII()
 {
+
+	int loc = 0;
+
 	// get each line and parse it
 	for( ; ; )
 	{
@@ -135,8 +138,7 @@ void Assembler::PassII()
 			}
 		}
 
-
-		
+		loc = m_inst.LocationNextInstruction( loc );
 		
 	}
 }
