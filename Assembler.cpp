@@ -116,6 +116,8 @@ void Assembler::PassII()
 
 	int loc = 0;
 
+	// print header of translation
+	cout << "Translation of Program:" << endl;
 	cout << format("{:<15}{:^15}{:>15}", "Location", "Contents", "Original Statement") << endl;
 
 	// get each line and parse it
