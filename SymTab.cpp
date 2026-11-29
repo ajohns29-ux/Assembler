@@ -31,7 +31,6 @@ void SymbolTable::AddSymbol( const string &a_symbol, const int a_loc )
     map<string, int>::iterator st = m_symbolTable.find( a_symbol );
     if( st != m_symbolTable.end() ) 
     {
-        // TODO:: record multiply defined symbol error here
         st->second = multiplyDefinedSymbol;
         return;
     }
