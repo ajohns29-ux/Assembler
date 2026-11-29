@@ -71,7 +71,7 @@ void SymbolTable::DisplaySymbolTable( )
 
     // print the columns of the symbol table along with the conents of the map using the iterator
     cout << format("{:<15}{:^15}{:>15}", "Symbol #", "Symbol", "Location") << endl;
-    for(auto p = m_SymbolTable.cbegin(); p != m_SymbolTable.cend(); p++)
+    for(auto p = m_symbolTable.cbegin(); p != m_symbolTable.cend(); p++)
     {   
         cout << format("{:<15}{:^15}{:>15}", symbolNumber, p->first, p->second) << endl;
         symbolNumber++;       
