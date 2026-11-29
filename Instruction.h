@@ -8,8 +8,8 @@ class Instruction
 {
     public:
     
-        Instruction( ) { };
-        ~Instruction( ) { };
+        Instruction( );
+        ~Instruction( );
         
         // Codes to indicate the type of instruction we are processing.
         enum InstructionType {
