@@ -110,7 +110,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	}
 
 	// if the opcode has END, the instuction is the end instruction
-	if (m_OpCode == "END")
+	if (m_OpCode == "end")
 	{
 		return Instruction::ST_End;
 	}
