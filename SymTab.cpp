@@ -66,7 +66,6 @@ RETURNS
 void SymbolTable::DisplaySymbolTable( )
 {
     // define constant iterator and variable to count and print the symbol number 
-    map<string, int>::const_iterator p;
     int symbolNumber = 0;
 
     // print the columns of the symbol table along with the conents of the map using the iterator
