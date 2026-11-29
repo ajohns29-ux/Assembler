@@ -250,10 +250,12 @@ RETURNS
 int Instruction::LocationNextInstruction(int a_loc)
 {	
 	// turn the first operand into a integer, only if it is a number
-	if( m_Operand1[0].isdigit() )
+	int opInt = 0;
+	
+	if( !m_Operand.empty() && isdigit(static_cast<unsigned char>(m_Operand[0])) ) 
 	{
 		// operand 1 is a digit, translate to integer
-		int opInt = stoi(m_Operand1);
+		opInt = stoi(m_Operand1);
 	}
 	
 	// if define constant, allocate space 
