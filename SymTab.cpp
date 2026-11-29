@@ -75,6 +75,8 @@ void SymbolTable::DisplaySymbolTable( )
         cout << format("{:<15}{:^15}{:>15}", symbolNumber, p->first, p->second) << endl;
         symbolNumber++;       
     }
+
+    // Add error message if there is a multiply defined symbol
 }
 /*  void SymbolTable::DisplaySymbolTable() */
 
