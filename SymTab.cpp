@@ -74,6 +74,14 @@ void SymbolTable::DisplaySymbolTable( )
         cout << format("{:<12}{:<12}{:<12}", symbolNumber, p->first, p->second) << endl;
         symbolNumber++;       
     }
+
+    // Add the press to enter to continue
+    cout << string(50, '_' ) << endl;
+
+    cout << endl << "Press Enter to continue...";
+    string userInput;
+    getline( cin, userInput );
+    
 }
 /*  void SymbolTable::DisplaySymbolTable() */
 
