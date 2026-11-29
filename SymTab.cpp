@@ -31,7 +31,7 @@ void SymbolTable::AddSymbol( const string &a_symbol, const int a_loc )
     map<string, int>::iterator st = m_symbolTable.find( a_symbol );
     if( st != m_symbolTable.end() ) 
     {
-
+        // TODO:: record multiply defined symbol error here
         st->second = multiplyDefinedSymbol;
         return;
     }
@@ -72,7 +72,6 @@ void SymbolTable::DisplaySymbolTable( )
     cout << format("{:<12}{:<12}{:<12}", "Symbol #", "Symbol", "Location") << endl;
     for(auto p = m_symbolTable.cbegin(); p != m_symbolTable.cend(); p++)
     {   
-        // Add error message if there is a multiply defined symbol
         cout << format("{:<12}{:<12}{:<12}", symbolNumber, p->first, p->second) << endl;
         symbolNumber++;       
     }
