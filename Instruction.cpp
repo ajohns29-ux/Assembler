@@ -265,13 +265,13 @@ int Instruction::LocationNextInstruction(int a_loc)
 	}
 	
 	// if define constant, allocate space 
-	if (m_OpCode == "DS")
+	if (m_OpCode == "ds")
 	{
 		return a_loc + opInt;
 	}
 
 	// if org, go to address
-	if (m_OpCode == "ORG")
+	if (m_OpCode == "org")
 	{
 		return opInt;
 	}
