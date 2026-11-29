@@ -27,4 +27,4 @@ class Errors
         static vector<string> m_ErrorMsgs;  
     									
 };
-#endif.have
+#endif
