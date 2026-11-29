@@ -14,7 +14,7 @@ vector<string> Errors::m_ErrorMsgs;
 
   SYNOPSIS
 
-     static void Errors::DisplayErrors()
+    void Errors::DisplayErrors()
 
   DESRIPTION
 
@@ -26,11 +26,11 @@ vector<string> Errors::m_ErrorMsgs;
      
   */
   /**/
-static void Errors::DisplayErrors( )
+void Errors::DisplayErrors( )
 {
     cout << "This is Display Errors function" << endl;
 }
-/* static void Errors::DisplayErrors */
+/*  void Errors::DisplayErrors */
 
 
 
@@ -44,7 +44,7 @@ static void Errors::DisplayErrors( )
 
   SYNOPSIS
 
-     static void Errors::RecordError( string a_emsg )
+     void Errors::RecordError( string a_emsg )
 
      a_emsg -> an error message that will be added to the vector of errors
 
@@ -58,11 +58,11 @@ static void Errors::DisplayErrors( )
      
   */
   /**/
-static void Errors::RecordError( string a_emsg )
+void Errors::RecordError( string a_emsg )
 {
     cout << "This is the RecordError function" << endl;
 }
-/* static void RecordError( string a_emsg ) */
+/*  void RecordError( string a_emsg ) */
 
 
 
@@ -76,7 +76,7 @@ static void Errors::RecordError( string a_emsg )
 
   SYNOPSIS
 
-     static void Errors::InitErrorReporting()
+    void Errors::InitErrorReporting()
 
   DESRIPTION
 
@@ -88,8 +88,8 @@ static void Errors::RecordError( string a_emsg )
      
   */
   /**/
-static void Errors::InitErrorReporting( )
+void Errors::InitErrorReporting( )
 {
     cout << "This is the InitErrorReporting function" << endl;
 }
-/* static void Errors::InitErrorReporting() */
+/*  void Errors::InitErrorReporting() */
