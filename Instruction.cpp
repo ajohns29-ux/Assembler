@@ -97,6 +97,12 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	// Break line into lable, opt code, and up two operands
 	ParseLine(line, m_Label, m_OpCode, m_Operand1, m_Operand2);
 
+	// allow opcode case non sensitivity
+	for( char &c : m_OpCode )
+	{
+		c = tolower(static_cast<unsigned char>(c));		
+	}
+
 	// if there is no opt code, the instruction is a comment
 	if (m_OpCode.empty())
 	{
@@ -307,7 +313,7 @@ long long Instruction::FindContents()
 	// allow opcode to be non case sensitive 
 	for( char &c : m_OpCode )
 	{
-		c = tolower(c);		
+		c = tolower(static_cast<unsigned char>(c));		
 	}
 
 	// create array of opcodes and find opcode numeric value
