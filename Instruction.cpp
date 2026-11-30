@@ -103,6 +103,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		c = tolower(static_cast<unsigned char>(c));
 	}
 
+	// determine whether opcode is numeric or not
 	m_NumOpCode = 0;
 
 	if (!m_Operand1.empty() && isdigit(static_cast<unsigned char>(m_Operand1[0]))) 
@@ -113,7 +114,8 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	{
 		m_IsNumericOperand1 = false;
 	}
-	
+
+	// if opcode is numeric, change it to a integer
 	if (m_IsNumericOperand1)
 	{
 		m_Operand1Value = stoi(m_Operand1);
@@ -123,28 +125,38 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		m_Operand1Value = 0;
 	}
 
-
 	// if there is no opt code, the instruction is a comment
 	if (m_OpCode.empty())
 	{
 		return Instruction::ST_Comment;
 	}
 
-	// if the opcode has END, the instuction is the end instruction
+	// if the opcode has end, the instuction is the end instruction
 	if (m_OpCode == "end")
 	{
 		return Instruction::ST_End;
 	}
 
-	// if the first character of the label is a number, the instruction is a machine language instruction
-	if (m_Label[0] >= '0' && m_Label[0] <= '9')
+	// if the opcode has any other label (ds, dc, org) then it is a assembler instruction
+	if(m_OpCode == "ds" || m_OpCode == "dc" || m_OpCode == "org" )
 	{
+		return Instruction::ST_AssemblerInstr;
+	}
+
+	// must be machine language, find numeric opcode with map
+	static const map<string, int> machineOpCodes = { {"add", 1}, {"sub", 2}, {"mult", 3}, {"div", 4}, 
+		{"copy", 5}, {"read", 7}, {"write", 8}, {"b", 9}, {"bm", 10}, {"bz", 11}, {"bp", 12}, {"halt", 13} };
+
+	auto key = machineOpCodes.find(m_OpCode);
+
+	if(key != machineOpCodes.end())
+	{
+		m_NumOpCode->second;
 		return Instruction::ST_MachineLanguage;
 	}
 
-	// in any other case, assume the instruction is an assembler instruction
-	return Instruction::ST_AssemblerInstr;
-
+	// illegal opcode passed this point, error
+	return Instruction::ST_MachineLanguage;
 
 }
 /* Instruction::InstructionType Instruction::ParseInstruction( string a_line ) /*
