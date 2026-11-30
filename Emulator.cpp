@@ -22,12 +22,12 @@
   RETURNS
 
      No return value.
-     
+
   */
   /**/
 Emulator::Emulator()
 {
-     m_memory.resize(MEMSZ, 0);
+    m_memory.resize(MEMSZ, 0);
 }
 /* Emulator::Emulator() */
 
@@ -113,73 +113,73 @@ bool Emulator::RunProgram()
         // determine where next location will be in memory based on the opcode
         switch (opcode)
         {
-          case 1:
-              m_memory[operand1] += m_memory[operand2];
-              loc++;
-              continue;
-          case 2:
-              m_memory[operand1] -= m_memory[operand2];
-              loc++;
-              continue;
-          case 3:
-              m_memory[operand1] *= m_memory[operand2];
-              loc++;
-              continue;
-          case 4:
-              m_memory[operand1] /= m_memory[operand2];
-              loc++;
-              continue;
-          case 5:
-              m_memory[operand1] = m_memory[operand2];
-              loc++;
-              continue;
-          case 7:
-              cout << "? ";
-              cin >> m_memory[operand1];
-              loc++;
-              continue;
-          case 8:
-              cout << m_memory[operand1];
-              loc++;
-              continue;
-          case 9:
-              loc = operand1;
-              continue;
-          case 10:
-              if(m_memory[operand2] < 0)
-              {
-                  loc = operand1;
-              }
-              else
-              {
-                  loc++;
-              }
-              continue;
-          case 11:
-              if(m_memory[operand2] = 0)
-              {
-                  loc = operand1;
-              }
-              else
-              {
-                  loc++;
-              }
-              continue;
-          case 12:
-              if(m_memory[operand2] > 0)
-              {
-                  loc = operand1;
-              }
-              else
-              {
-                  loc++;
-              }
-              continue;
-          case 13:
-              loc++;
-              continue;
-          default:
-              break;
+        case 1:
+            m_memory[operand1] += m_memory[operand2];
+            loc++;
+            continue;
+        case 2:
+            m_memory[operand1] -= m_memory[operand2];
+            loc++;
+            continue;
+        case 3:
+            m_memory[operand1] *= m_memory[operand2];
+            loc++;
+            continue;
+        case 4:
+            m_memory[operand1] /= m_memory[operand2];
+            loc++;
+            continue;
+        case 5:
+            m_memory[operand1] = m_memory[operand2];
+            loc++;
+            continue;
+        case 7:
+            cout << "? ";
+            cin >> m_memory[operand1];
+            loc++;
+            continue;
+        case 8:
+            cout << m_memory[operand1];
+            loc++;
+            continue;
+        case 9:
+            loc = operand1;
+            continue;
+        case 10:
+            if (m_memory[operand2] < 0)
+            {
+                loc = operand1;
+            }
+            else
+            {
+                loc++;
+            }
+            continue;
+        case 11:
+            if (m_memory[operand2] = 0)
+            {
+                loc = operand1;
+            }
+            else
+            {
+                loc++;
+            }
+            continue;
+        case 12:
+            if (m_memory[operand2] > 0)
+            {
+                loc = operand1;
+            }
+            else
+            {
+                loc++;
+            }
+            continue;
+        case 13:
+            loc++;
+            continue;
+        default:
+            break;
         }
     }
 }
