@@ -132,9 +132,10 @@ void Assembler::PassII()
 
 		Instruction::InstructionType st = m_inst.ParseInstruction( line );
 
-		// if instruction is end statment, check if it is actually the last line
+		// if instruction is end statment, print and check if it is actually the last line
 		if( st == Instruction::ST_End )
 		{
+			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
 			string nextLine = "";
 			if( m_facc.GetNextLine( nextLine ) )
 			{
@@ -142,12 +143,19 @@ void Assembler::PassII()
 			}
 		}
 
+		// if comment, just print the line and continue
+		if( st == Instruction::ST_Comment )
+		{
+			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
+			continue;
+		}
+
 		// determine the contents of the instruction
 		// print loc, contents, line
 		// insert loc and contents into memory
 		int contents = m_inst.FindContents();
 
-    	cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
+    	cout << format("{:<15}{:<15}{:<15}", loc, contents, line) << endl;
 		
 		loc = m_inst.LocationNextInstruction( loc );
 	}
