@@ -7,7 +7,7 @@
 /**/
 /*
 
-NAME	
+NAME
 
     FileAccess::FileAccess()
 
@@ -15,7 +15,7 @@ SYNOPSIS
 
     FileAccess::FileAccess( int argc, char *argv[] )
 
-    argc -> the number of arguments 
+    argc -> the number of arguments
     *argv[] -> the value of each argument
 
 DESRIPTION
@@ -24,36 +24,36 @@ DESRIPTION
 
 RETURNS
 
-    No return value 
+    No return value
 
 */
 /**/
-FileAccess::FileAccess( int argc, char *argv[] )
+FileAccess::FileAccess(int argc, char* argv[])
 {
     // Check that there is exactly one run time parameter.
-    if( argc != 2 ) {
+    if (argc != 2) {
         cerr << "Usage: Assem <FileName>" << endl;
-        exit( 1 );
+        exit(1);
     }
-    
+
     // Open the file.  One might question if this is the best place to open the file.
-    m_sfile.open( argv[1], ios::in );
+    m_sfile.open(argv[1], ios::in);
 
     // If the open failed, report the error and terminate.
-    if( ! m_sfile ) {
+    if (!m_sfile) {
         cerr << "Source file could not be opened, assembler terminated."
             << endl;
-        exit( 1 ); 
+        exit(1);
     }
 }
-/* FileAccess::FileAccess( int argc, char *argv[] ) */ 
+/* FileAccess::FileAccess( int argc, char *argv[] ) */
 
 
 
 /**/
 /*
 
-NAME	
+NAME
 
     ~FileAccess()
 
@@ -63,7 +63,7 @@ SYNOPSIS
 
 DESRIPTION
 
-    This function is a deconstructor that ensures that the file will be closed when the program terminates. 
+    This function is a deconstructor that ensures that the file will be closed when the program terminates.
 
 RETURNS
 
@@ -71,19 +71,19 @@ RETURNS
 
 */
 /**/
-FileAccess::~FileAccess( )
+FileAccess::~FileAccess()
 {
     // Not that necessary in that the file will be closed when the program terminates, but good form.
-    m_sfile.close( );
+    m_sfile.close();
 }
-/* FileAccess::~FileAccess( ) */ 
+/* FileAccess::~FileAccess( ) */
 
 
 
 /**/
 /*
 
-NAME	
+NAME
 
     FileAccess::GetNextLine()
 
@@ -103,26 +103,26 @@ RETURNS
 
 */
 /**/
-bool FileAccess::GetNextLine( string &a_line )
+bool FileAccess::GetNextLine(string& a_line)
 {
     // If there is no more data, return false.
-    if( m_sfile.eof() ) {
-    
+    if (m_sfile.eof()) {
+
         return false;
     }
-    getline( m_sfile, a_line );
-    
+    getline(m_sfile, a_line);
+
     // Return indicating success.
     return true;
 }
-/* bool FileAccess::GetNextLine( string &a_line ) */ 
+/* bool FileAccess::GetNextLine( string &a_line ) */
 
 
 
 /**/
 /*
 
-NAME	
+NAME
 
     FileAccess::rewind( )
 
@@ -132,7 +132,7 @@ SYNOPSIS
 
 DESRIPTION
 
-    This function rewinds back to the beginning of the file by clearing flags and moves the pointer back to the start of the file. 
+    This function rewinds back to the beginning of the file by clearing flags and moves the pointer back to the start of the file.
 
 RETURNS
 
@@ -140,11 +140,10 @@ RETURNS
 
 */
 /**/
-void FileAccess::Rewind( )
+void FileAccess::Rewind()
 {
     // Clean all file flags and go back to the beginning of the file.
     m_sfile.clear();
-    m_sfile.seekg( 0, ios::beg );
+    m_sfile.seekg(0, ios::beg);
 }
-/* void FileAccess::rewind( ) */ 
-    
+/* void FileAccess::rewind( ) */
