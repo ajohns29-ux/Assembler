@@ -26,9 +26,9 @@ RETURNS
 
 */
 /**/
-Instruction::Instruction( )
+Instruction::Instruction()
 {
-	
+
 }
 /* Instruction::Instruction() */
 
@@ -48,7 +48,7 @@ SYNOPSIS
 
 DESRIPTION
 
-	This function is a deconstructor for the instruction class. 
+	This function is a deconstructor for the instruction class.
 
 RETURNS
 
@@ -56,9 +56,9 @@ RETURNS
 
 */
 /**/
-Instruction::~Instruction( )
+Instruction::~Instruction()
 {
-	
+
 }
 /* Instruction::~Instruction() */
 
@@ -98,10 +98,31 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	ParseLine(line, m_Label, m_OpCode, m_Operand1, m_Operand2);
 
 	// allow opcode case non sensitivity
-	for( char &c : m_OpCode )
+	for (char& c : m_OpCode)
 	{
-		c = tolower(static_cast<unsigned char>(c));		
+		c = tolower(static_cast<unsigned char>(c));
 	}
+
+	m_NumOpCode = 0;
+
+	if (!m_Operand1.empty() && isdigit(static_cast<unsigned char>(m_Operand1[0]))) 
+	{
+		m_IsNumericOperand1 = true;
+	}
+	else
+	{
+		m_IsNumericOperand1 = false;
+	}
+	
+	if (m_IsNumericOperand1)
+	{
+		m_Operand1Value = stoi(m_Operand1);
+	}
+	else
+	{
+		m_Operand1Value = 0;
+	}
+
 
 	// if there is no opt code, the instruction is a comment
 	if (m_OpCode.empty())
@@ -254,16 +275,16 @@ RETURNS
 */
 /**/
 int Instruction::LocationNextInstruction(int a_loc)
-{	
+{
 	// turn the first operand into a integer, only if it is a number
 	int opInt = 0;
-	
-	if( !m_Operand.empty() && isdigit(static_cast<unsigned char>(m_Operand[0])) ) 
+
+	if (!m_Operand1.empty() && isdigit(static_cast<unsigned char>(m_Operand1[0])))
 	{
 		// operand 1 is a digit, translate to integer
 		opInt = stoi(m_Operand1);
 	}
-	
+
 	// if define constant, allocate space 
 	if (m_OpCode == "ds")
 	{
@@ -282,69 +303,3 @@ int Instruction::LocationNextInstruction(int a_loc)
 /* int Instruction::LocationNextInstruction( int a_loc ) */
 
 
-
-
-
-
-/**/
-/*
-
-NAME	
-
-	Instruction::FindContents()
-
-SYNOPSIS
-
-	long long Instruction::FindContents()
-
-DESRIPTION
-
-	This function determines the contents in machine language of the next instruction.
-
-RETURNS
-
-	Returns the contents of the program as a long long.
-
-*/
-/**/
-long long Instruction::FindContents()
-{
-	
-	// allow opcode to be non case sensitive 
-	for( char &c : m_OpCode )
-	{
-		c = tolower(static_cast<unsigned char>(c));		
-	}
-
-	// create array of opcodes and find opcode numeric value
-	static const string opCodeArray[] = {"dc", "add", "sub", "mult", "div", "", "copy", "read", "write", "b", "bm", "bz", "bp", "halt"}
-	const noOptCode = 14;
-	int opCodeNum = noOptCode;
-	
-	for(i = 0, i <= 13, i++)
-	{
-		if( m_OpCode == opCodeArray[i] )
-		{
-			opCodeNum = 5;
-		}
-	}
-
-	// no op code error
-	if(opCodeNum == 5 || opCodeNum == noOptCode)
-	{
-		
-	}
-
-	// find the location of both operands using symbol table
-	int opOneNum = 0;
-	int opTwoNum = 0;
-
-	m_symtab.LookupSymbol(m_Operand1, opOneNum)
-	m_symtab.LoopupSymbol(m_Operand2, opTwoNum)
-
-	string contents = format("{:0>2}{:0>5}{:0>5}", to_string(opCodeNum), to_string(opOneNum), to_string(opTwoNum) );
-
-	return stoi(contents);
-	
-}
-/* 	long long Instruction::FindContents() */
