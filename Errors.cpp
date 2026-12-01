@@ -28,7 +28,10 @@ vector<string> Errors::m_ErrorMsgs;
   /**/
 void Errors::DisplayErrors( )
 {
-    cout << "This is Display Errors function" << endl;
+    for(string error : m_ErrorMsgs)
+    {
+        cout << error << endl;
+    }
 }
 /*  void Errors::DisplayErrors */
 
@@ -60,7 +63,8 @@ void Errors::DisplayErrors( )
   /**/
 void Errors::RecordError( string a_emsg )
 {
-    cout << "This is the RecordError function" << endl;
+    // ad string to vector
+    m_ErrorMsgs.push_back(a_emsg)
 }
 /*  void RecordError( string a_emsg ) */
 
@@ -90,6 +94,7 @@ void Errors::RecordError( string a_emsg )
   /**/
 void Errors::InitErrorReporting( )
 {
-    cout << "This is the InitErrorReporting function" << endl;
+    // reset vector full of error messages
+    m_ErrorMsgs.clear();
 }
 /*  void Errors::InitErrorReporting() */
