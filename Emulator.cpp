@@ -97,6 +97,8 @@ bool Emulator::RunProgram()
     // each time the program runs, the location of the first instruction starts at 100
     int loc = 100;
 
+    cout << "Results from emulating program:" << endl;
+      
     while (true)
     {
         if (loc >= MEMSZ)
@@ -126,6 +128,12 @@ bool Emulator::RunProgram()
             loc++;
             continue;
         case 4:
+            // check division by zero
+            if(m_memory[operand2] == 0)
+            {
+                // error
+                return false;
+            }
             m_memory[operand1] /= m_memory[operand2];
             loc++;
             continue;
@@ -156,7 +164,7 @@ bool Emulator::RunProgram()
             }
             continue;
         case 11:
-            if (m_memory[operand2] = 0)
+            if (m_memory[operand2] == 0)
             {
                 loc = operand1;
             }
@@ -176,11 +184,12 @@ bool Emulator::RunProgram()
             }
             continue;
         case 13:
-            loc++;
-            continue;
+            return true;
         default:
             break;
         }
     }
+
+    cout << "End of emulation" << endl;
 }
 /*   bool Emulator::RunProgram( ) */
