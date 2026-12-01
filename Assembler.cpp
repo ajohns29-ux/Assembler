@@ -90,6 +90,7 @@ void Assembler::PassI()
 
 
 
+
 /**/
 /*
 
@@ -116,6 +117,9 @@ void Assembler::PassII()
 
 	// bring pointer back to beginning before start
 	m_facc.Rewind();
+
+	// reset errors vector
+	Errors::InitErrorReporting();
 
 	int loc = 0;
 
