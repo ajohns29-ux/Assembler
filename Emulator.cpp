@@ -106,7 +106,7 @@ bool Emulator::RunProgram()
 
         // insert instruction into memory and define the parts of the instruction
         long long instr = m_memory[loc];
-        int opcode = int(instr / 1'000'000'000LL);
+        int opcode = int(instr / 10'000'000'000LL);
         int operand1 = int(instr / 100'000 % 100'000);
         int operand2 = int(instr % 100'000);
 
