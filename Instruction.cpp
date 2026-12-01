@@ -315,3 +315,55 @@ int Instruction::LocationNextInstruction(int a_loc)
 /* int Instruction::LocationNextInstruction( int a_loc ) */
 
 
+
+
+
+/**/
+/*
+
+NAME
+
+	Instruction::FindContents()
+
+SYNOPSIS
+
+	long long Instruction::FindContents( SymbolTable &a_symtab )
+
+	a_symtab -> the symbol table of a given assembler
+
+DESRIPTION
+
+	This function determines the contents in machine language of the next instruction.
+
+RETURNS
+
+	Returns the contents of the program as a long long.
+
+*/
+/**/
+long long Instruction::FindContents( SymbolTable &a_symtab )
+{
+	// if current instruction is defining a constant just return the value of the constant
+	if( m_OpCode == "dc" )
+	{
+		return m_Operand1;
+	}
+
+	// if operands have values, retrieve them from symbol table
+	int opOneNum = 0;
+	int opTwoNum = 0;
+
+	if( !m_Operand1.empty() )
+	{
+		a_symtab.LookupSymbol( m_Operand1, opOneNum );
+	}
+
+	if( !m_Operand2.empty() )
+	{
+		a_symtab.LookupSymbol( m_Operand2, opTwoNum );
+	}
+
+}
+/* 	long long Instruction::FindContents( SymbolTable &a_symtab) */
+
+
