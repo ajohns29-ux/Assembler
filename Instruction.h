@@ -24,6 +24,13 @@ public:
     // Get location of the next instruction
     int LocationNextInstruction(int a_loc);
 
+    long long FindContents( SymbolTable &a_symtabl );
+
+    inline bool HasContents()
+    {
+        return m_NumOptCode > 0 || m_OpCode == "dc";
+    }
+
     // To access the label
     inline string& GetLabel() {
 
