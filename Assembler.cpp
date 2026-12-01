@@ -157,8 +157,12 @@ void Assembler::PassII()
 		string contents = "";
 		if( m_inst.HasContents() )
 		{
-			contents = format( "{:012}", m_inst.FindContents( m_symtab ) );
-			// store contents in emulator memory
+			long long contentsValue = m_inst.FindContents( m_symtab );
+			contents = format( "{:012}", contentsValue );
+			if( !m_emul.insertMemory(loc, contentsValue) )
+			{
+				// memory out of bounds
+			}
 		}
 		
 		cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
