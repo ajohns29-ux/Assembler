@@ -64,7 +64,7 @@ void Errors::DisplayErrors( )
 void Errors::RecordError( string a_emsg )
 {
     // ad string to vector
-    m_ErrorMsgs.push_back(a_emsg)
+    m_ErrorMsgs.push_back(a_emsg);
 }
 /*  void RecordError( string a_emsg ) */
 
