@@ -28,7 +28,7 @@ vector<string> Errors::m_ErrorMsgs;
   /**/
 void Errors::DisplayErrors( )
 {
-    for(string error : m_ErrorMsgs)
+    for(const string &error : m_ErrorMsgs)
     {
         cout << error << endl;
     }
