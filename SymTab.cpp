@@ -112,7 +112,15 @@ RETURNS
 */
 bool SymbolTable::LookupSymbol(const string& a_symbol, int& a_loc)
 {
-    cout << "This is the LookupSymbol function" << endl;
+    // iterate through symbol table 
+    for (auto p = m_symbolTable.cbegin(); p != m_symbolTable.cend(); p++)
+    {
+        if(a_symbol = p->first)
+        {
+            a_loc = p->second;
+            return true;
+        }
+    }
     return false;
 }
 /* bool SymbolTable::LookupSymbol( const string &a_symbol, int &a_loc) */
