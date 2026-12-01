@@ -147,14 +147,15 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	static const map<string, int> machineOpCodes = { {"add", 1}, {"sub", 2}, {"mult", 3}, {"div", 4}, 
 		{"copy", 5}, {"read", 7}, {"write", 8}, {"b", 9}, {"bm", 10}, {"bz", 11}, {"bp", 12}, {"halt", 13} };
 
-	auto key = machineOpCodes.find(m_OpCode);
-
-	if(key != machineOpCodes.end())
+	for(auto p = machineOpCodes.cbegin(); p != machineOpCodes.cend(); p++)
 	{
-		m_NumOpCode->second;
-		return Instruction::ST_MachineLanguage;
+		if(p->first == m_OpCode)
+		{
+			m_NumOpCode->second;
+			return Instruction::ST_MachineLanguage;
+		}
 	}
-
+	
 	// illegal opcode passed this point, error
 	return Instruction::ST_MachineLanguage;
 
