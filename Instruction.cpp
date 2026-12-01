@@ -364,7 +364,7 @@ long long Instruction::FindContents( SymbolTable &a_symtab )
 	}
 
 	// combine opcode, operand1, operand2 and return
-	return m_NumOpCode * opOneNum * opTwoNum
+	return (m_NumOpCode * 10000000000LL) * (opOneNum * 100000LL) * opTwoNum;
 
 }
 /* 	long long Instruction::FindContents( SymbolTable &a_symtab) */
