@@ -363,6 +363,9 @@ long long Instruction::FindContents( SymbolTable &a_symtab )
 		a_symtab.LookupSymbol( m_Operand2, opTwoNum );
 	}
 
+	// combine opcode, operand1, operand2 and return
+	return m_NumOpCode * opOneNum * opTwoNum
+
 }
 /* 	long long Instruction::FindContents( SymbolTable &a_symtab) */
 
