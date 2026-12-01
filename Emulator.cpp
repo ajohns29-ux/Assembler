@@ -101,11 +101,6 @@ bool Emulator::RunProgram()
       
     while (true)
     {
-        if (loc >= MEMSZ)
-        {
-            // Complain and terminate
-        }
-
         // insert instruction into memory and define the parts of the instruction
         long long instr = m_memory[loc];
         int opcode = int(instr / 10'000'000'000LL);
@@ -147,7 +142,7 @@ bool Emulator::RunProgram()
             loc++;
             continue;
         case 8:
-            cout << m_memory[operand1];
+            cout << m_memory[operand1] << endl;
             loc++;
             continue;
         case 9:
@@ -184,12 +179,11 @@ bool Emulator::RunProgram()
             }
             continue;
         case 13:
+            cout << "End of emulation" << endl;
             return true;
         default:
             break;
         }
     }
-
-    cout << "End of emulation" << endl;
 }
 /*   bool Emulator::RunProgram( ) */
