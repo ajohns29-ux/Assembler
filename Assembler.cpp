@@ -121,7 +121,7 @@ void Assembler::PassII()
 
 	// print header of translation
 	cout << "Translation of Program:" << endl;
-	cout << format("{:<15}{:^15}{:>15}", "Location", "Contents", "Original Statement") << endl;
+	cout << format("{:<15}{:<15}{:<15}", "Location", "Contents", "Original Statement") << endl;
 
 	// get each line and parse it
 	for (; ; )
@@ -153,11 +153,14 @@ void Assembler::PassII()
 			}
 		}
 
-		// determine the contents of the instruction
-		// print loc, contents, line
-		// insert loc and contents into memory
-		long long contents = m_inst.FindContents();
-
+		// determine if instruction has contents, then print line into translation
+		string contents = "";
+		if( m_inst.HasContents() )
+		{
+			contents = format( "{:012}", m_inst.FindContents( m_symtab ) );
+			// store contents in emulator memory
+		}
+		
 		cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
 
 		loc = m_inst.LocationNextInstruction(loc);
