@@ -184,6 +184,8 @@ bool Emulator::RunProgram()
         default:
             break;
         }
+      
+        return false;
     }
 }
 /*   bool Emulator::RunProgram( ) */
