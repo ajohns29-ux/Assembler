@@ -187,7 +187,7 @@ void Assembler::PassII()
 
 		loc = m_inst.LocationNextInstruction(loc);
 
-		if(loc >= MEMZ)
+		if(loc >= MEMSZ)
 		{
 			Errors::RecordError("");
 		}
