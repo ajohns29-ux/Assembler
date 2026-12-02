@@ -31,7 +31,7 @@ SYNOPSIS
 
 	void Assembler::PassI()
 
-DESRIPTION
+DESCRIPTION
 
 	This function establishes the location of the labels. Each line is retrieved and parsed to find its instruction type.
 
@@ -110,7 +110,7 @@ SYNOPSIS
 
 	void Assembler::PassII()
 
-DESRIPTION
+DESCRIPTION
 
 	This function runs the progam with the symbols and their locations known.
 
@@ -255,7 +255,7 @@ SYNOPSIS
 
 	void Assembler::DisplaySymbolTable()
 
-DESRIPTION
+DESCRIPTION
 
 	This function displays the symbols in the symbol table for the current Assembler.
 
@@ -283,7 +283,7 @@ SYNOPSIS
 
 	void Assembler::RunProgramInEmulator()
 
-DESRIPTION
+DESCRIPTION
 
 	This function emulates the program and allows for the VC1620 to run machine language code.
 
