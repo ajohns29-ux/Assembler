@@ -161,7 +161,7 @@ void Assembler::PassII()
 			string nextLine = "";
 			if (m_facc.GetNextLine(nextLine))
 			{
-				// record error
+				Errors::RecordError("END should be last line of program.");
 			}
 		}
 
