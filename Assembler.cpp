@@ -185,7 +185,8 @@ void Assembler::PassII()
 				Errors::RecordError("END must be last statement");
 			}
 
-			Errors::reportErrors();
+			Errors::DisplayErrors();
+			Errors::InitErrorReporting();
 			break;
 		}
 
