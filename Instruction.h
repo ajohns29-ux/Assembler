@@ -62,4 +62,10 @@ private:
 
     string RemoveComment(const string& a_line);
     bool ParseLine(string a_line, string& a_label, string& a_opcode, string& a_operand1, string& a_operand2);
+
+    struct OpInfo
+    {
+        int code;
+        int operands;
+    };
 };
