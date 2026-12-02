@@ -78,7 +78,15 @@ void Assembler::PassI()
 		// symbol table.
 		if (m_inst.IsLabel())
 		{
-			m_symtab.AddSymbol(m_inst.GetLabel(), loc);
+			// is label exist, loc is -999
+			if()
+			{
+				m_symtab.AddSymbol(m_inst.GetLabel(), multiplyDefinedSymbol);
+			}
+			else
+			{
+				m_symtab.AddSymbol(m_inst.GetLabel(), loc);
+			}
 		}
 
 		// Compute the location of the next instruction.
