@@ -97,7 +97,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	// Break line into lable, opt code, and up two operands
 	if(!ParseLine(line, m_Label, m_OpCode, m_Operand1, m_Operand2))
 	{
-		Errors::RecordErrors("Extra statement elements in line: " + line);
+		Errors::RecordErrors("Extra statement elements.");
 	}
 
 	// allow opcode case non sensitivity
@@ -106,37 +106,22 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		c = tolower(static_cast<unsigned char>(c));
 	}
 
-	// check for syntax error
-	if(!isalpha(static_cast<unsigned char>(m_Label[0])))
-	{
-		Errors::RecordError(m_Label + " is incorrect label type, labels must begin with letter.");
-	}
-
 	// determine whether opcode is numeric or not
 	m_NumOpCode = 0;
+	m_Operand1Value = 0;
+	m_IsNumericOperand1 = false;
 
-	if (!m_Operand1.empty() && isdigit(static_cast<unsigned char>(m_Operand1[0]))) 
+	if( !m_Label.empty() && !isalpha(static_cast<unsigned char>(m_Label[0])) )
 	{
-		m_IsNumericOperand1 = true;
-	}
-	else
-	{
-		m_IsNumericOperand1 = false;
+		Errors::RecordError(m_Label + " is not a valid label and must begin with a letter.");
 	}
 
-	// if opcode is numeric, change it to a integer
-	if (m_IsNumericOperand1)
+	if( m_OpCode.empty() )
 	{
-		m_Operand1Value = stoi(m_Operand1);
-	}
-	else
-	{
-		m_Operand1Value = 0;
-	}
-
-	// if there is no opt code, the instruction is a comment
-	if (m_OpCode.empty())
-	{
+		if( !m_Label.empty() )
+		{
+			Errors::RecordError("Op Code not found.");
+		}
 		return Instruction::ST_Comment;
 	}
 
@@ -146,51 +131,121 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		return Instruction::ST_End;
 	}
 
-	// if the opcode has any other label (ds, dc, org) then it is a assembler instruction
-	if(m_OpCode == "ds")
+	if(m_OpCode == "ds" || m_Opcode == "org" || m_OpCode == "dc")
 	{
-		if( !isdigit(m_Operand1[0]) )
-		{
-			Errors::RecordError(m_Operand1 + " must be an integer to define storage " + m_OpCode);
-		}
-		return Instruction::ST_AssemblerInstr;
-	}
+		int status = 0;
 
-	if(m_OpCode == "dc")
-	{
-		for(char c : m_Operand1)
+		if(m_Operand1.empty())
 		{
-			if(!isdigit(c))
+			status = 1;
+		}
+
+		for( char c : m_Operand1)
+		{
+			if(!isdigit(static_cast<unsigned char>(c)))
 			{
-				Errors::RecordError(m_Operand1 + " must be a integer to define constant.")
+				status = 1;
 			}
 		}
+
+		size_t firstOpPos = m_Operand1.find_first_not_of('0');
+
+		string trimmed = "";
 		
-		return Instruction::ST_AssemblerInstr;
+		if(firstOpPos == string::string::npos)
+		{
+			trimmed = "0";
+		}
+		else
+		{
+			trimmed = m_Operand1.substr( firstOpPos );
+		}
+
+		if(trimmed.size() > 5)
+		{
+			status = 2;
+		}
+
+		m_Operand1Value = stoi(trimmed);
+		
+		
+		if(m_Operand1.empty())
+		{
+			Errors::RecordError("Missing operand for " + m_OpCode);		
+		}
+		else 
+		{
+			if(status == 1)
+			{
+				Errors::RecordError("Operand of " + m_OpCode + " must be a number.");
+			}
+			else
+			{
+				if(status == 2)
+				{
+					Errors::RecordError("Operand of " + m_OpCode + " is too large.");
+				}
+			}	
+		}
+
+		if(!m_Operand2.empty())
+		{
+			Errors::RecordError("Extra Operands for: " + line);
+		}
+
+		m_IsNumericOperand1 = (status == 0);
+
+		return ST_AssemblerInstr;
 	}
 	
-	if(m_OpCode == "org" )
+	struct OpInfo 
 	{
-		return Instruction::ST_AssemblerInstr;
-	}
+		int code;
+		int operands;
+	};
 
 	// must be machine language, find numeric opcode with map
-	static const map<string, int> machineOpCodes = { {"add", 1}, {"sub", 2}, {"mult", 3}, {"div", 4}, 
-		{"copy", 5}, {"read", 7}, {"write", 8}, {"b", 9}, {"bm", 10}, {"bz", 11}, {"bp", 12}, {"halt", 13} };
+	static const map<string, OpInfo> machineOpCodes = { {"add", {1,2}, {"sub", {2,2}}, {"mult", {3,2}}, {"div", {4,2}}, {"copy", {5,2}}, 
+		{"read", {7,1}}, {"write", {8,1}}, {"b", {9,1}}, {"bm", {10,2}}, {"bz", {11,2}}, {"bp", {12,2}}, {"halt", {13,0}} };
 
-	for(auto p = machineOpCodes.cbegin(); p != machineOpCodes.cend(); p++)
+	map<string, OpInfo>::iterator p;
+	for(p = machineOpCodes.cbegin(); p != machineOpCodes.cend(); p++)
 	{
 		if(p->first == m_OpCode)
 		{
-			m_NumOpCode->second;
-			return Instruction::ST_MachineLanguage;
+			m_NumOpCode == p->second.code
 		}
 	}
-	
-	// illegal opcode passed this point, error
-	Errors::RecordError("Illegal Opcode: " + m_OpCode);
-	
-	return Instruction::ST_MachineLanguage;
+
+	if( m_NumOpCode == 0 )
+	{
+		Errors::RecordError("Illegal op code: " + m_OpCode);
+		return ST_MachineLanguage;
+	}
+
+	int count = ( !m_Operand1.empty() ) + ( !m_Operand2.empty() );
+
+	if(count < p->second.operands)
+	{
+		Errors:RecordError("Missing operands.");
+	}
+
+	if(count > p->second.operands)
+	{
+		Errors::RecordError("Extra operands.");
+	}
+
+	if(!m_Operand1.empty() && !isalpha(static_cast<unsigned char>(m_Operand[0])))
+	{
+		Errors::RecordError("Operand 1 must be symbolic.");
+	}
+
+	if(!m_Operand2.empty() && !isalpha(static_cast<unsigned char>(m_Operand2[0])))
+	{
+		Errors::RecordError("Operand 2 must be symbolic.");
+	}
+
+	return ST_MachineLanguage;
 
 }
 /* Instruction::InstructionType Instruction::ParseInstruction( string a_line ) /*
