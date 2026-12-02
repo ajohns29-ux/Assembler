@@ -197,18 +197,12 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 
 		return ST_AssemblerInstr;
 	}
-	
-	struct OpInfo 
-	{
-		int code;
-		int operands;
-	};
 
 	// must be machine language, find numeric opcode with map
 	static const map<string, OpInfo> machineOpCodes = { {"add", {1,2}, {"sub", {2,2}}, {"mult", {3,2}}, {"div", {4,2}}, {"copy", {5,2}}, 
 		{"read", {7,1}}, {"write", {8,1}}, {"b", {9,1}}, {"bm", {10,2}}, {"bz", {11,2}}, {"bp", {12,2}}, {"halt", {13,0}} };
 
-	map<string, OpInfo>::iterator p;
+	map<string, Instruction::OpInfo>::iterator p;
 	for(p = machineOpCodes.cbegin(); p != machineOpCodes.cend(); p++)
 	{
 		if(p->first == m_OpCode)
