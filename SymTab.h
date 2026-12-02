@@ -22,12 +22,11 @@ public:
     // Lookup a symbol in the symbol table.
     bool LookupSymbol(const string& a_symbol, int& a_loc);
 
+    const int multiplyDefinedSymbol = -999;
+
 private:
 
     // This is the actual symbol table.  The symbol is the key to the map.  The value is the location.
     map<string, int> m_symbolTable;
-
-    // ORGINALLY IN PUBLIC MAY NEED TO MOVE BACK
-    const int multiplyDefinedSymbol = -999;
 
 };
