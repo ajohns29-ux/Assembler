@@ -144,7 +144,16 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	}
 
 	// if the opcode has any other label (ds, dc, org) then it is a assembler instruction
-	if(m_OpCode == "ds" || m_OpCode == "dc" || m_OpCode == "org" )
+	if(m_OpCode == "ds")
+	{
+		if( !isdigit(m_Operand1[0]) )
+		{
+			Errors::RecordError(m_Operand1 + " must be an integer to define storage " + m_OpCode);
+		}
+		return Instruction::ST_AssemblerInstr;
+	}
+	
+	if(m_OpCode == "dc" || m_OpCode == "org" )
 	{
 		return Instruction::ST_AssemblerInstr;
 	}
