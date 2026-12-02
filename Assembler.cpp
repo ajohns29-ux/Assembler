@@ -166,9 +166,9 @@ void Assembler::PassII()
 		}
 
 		// check for multiply defined label 
-		if(m_inst.IsLabel() && )
+		if(m_inst.IsLabel() && loc == mutiplyDefinedSymbol)
 		{
-			
+			Errors::RecordError();
 		}
 
 		// determine if instruction has contents, then print line into translation
