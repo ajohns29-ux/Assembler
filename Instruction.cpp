@@ -442,18 +442,28 @@ long long Instruction::FindContents( SymbolTable &a_symtab )
 	int opOneNum = 0;
 	int opTwoNum = 0;
 
-	if( m_Operand1.empty() || !a_symtab.LookupSymbol( m_Operand1, opOneNum ) )
+	if( !m_Operand1.empty() && !a_symtab.LookupSymbol( m_Operand1, opOneNum ) )
 	{
-		Errors::RecordError("Operand 1 has a undefined operand.")
+		Errors::RecordError("Undefined label: " + m_Operand1);
 	}
 
-	if( !m_Operand2.empty() || a_symtab.LookupSymbol( m_Operand2, opTwoNum ))
+	if( !m_Operand2.empty() && !a_symtab.LookupSymbol( m_Operand2, opTwoNum ))
 	{
-		Errors::RecordError("Operand 2 has a undefined operand.")
+		Errors::RecordError("Undefined label: " + m_Operand2);
 	}
 
+	if(opOneNum == SymbolTable::multiplyDefinedSymbol)
+	{
+		opOneNum = 0;
+	}
+
+	if(opTwoNum == SymbolTable::mutiplyDefinedSymbol)
+	{
+		opTwoNum = 0;
+	}
+	
 	// combine opcode, operand1, operand2 and return
-	return (m_NumOpCode * 10'000'000'000LL) * (opOneNum * 100'000LL) * opTwoNum;
+	return (m_NumOpCode * 10'000'000'000LL) + (opOneNum * 100'000LL) + opTwoNum;
 
 }
 /* 	long long Instruction::FindContents( SymbolTable &a_symtab) */
