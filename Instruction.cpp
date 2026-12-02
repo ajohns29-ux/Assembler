@@ -155,8 +155,21 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		}
 		return Instruction::ST_AssemblerInstr;
 	}
+
+	if(m_OpCode == "dc")
+	{
+		for(char c : m_Operand1)
+		{
+			if(!isdigit(c))
+			{
+				Errors::RecordError(m_Operand1 + " must be a integer to define constant.")
+			}
+		}
+		
+		return Instruction::ST_AssemblerInstr;
+	}
 	
-	if(m_OpCode == "dc" || m_OpCode == "org" )
+	if(m_OpCode == "org" )
 	{
 		return Instruction::ST_AssemblerInstr;
 	}
