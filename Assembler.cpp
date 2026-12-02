@@ -194,9 +194,9 @@ void Assembler::PassII()
 		if(m_inst.IsLabel())
 		{
 			int labelLoc = 0;
-			if(!m_symtab.LookupSymbol(m_inst.GetLabel(), labelLoc) && labelLoc == multiplyDefinedSymbol)
+			if(m_symtab.LookupSymbol(m_inst.GetLabel(), labelLoc) && labelLoc == SymbolTable::multiplyDefinedSymbol)
 			{
-				Errors::RecordError(m_inst.GetLabel + " is defined more than once in the program.");	
+				Errors::RecordError(m_inst.GetLabel() + " is defined more than once in the program.");	
 			}
 		}
 
@@ -225,7 +225,7 @@ void Assembler::PassII()
 		Errors::InitErrorReporting();
 	}
 
-	if(sawEnd)
+	if(!sawEnd)
 	{
 		Errors::RecordError("Missing end statement.");
 		Errors::DisplayErrors();
