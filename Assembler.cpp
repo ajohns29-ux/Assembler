@@ -157,6 +157,12 @@ void Assembler::PassII()
 			}
 		}
 
+		// check for multiply defined label 
+		if(m_inst.IsLabel() && m_)
+		{
+			
+		}
+
 		// determine if instruction has contents, then print line into translation
 		string contents = "";
 		if( m_inst.HasContents() )
