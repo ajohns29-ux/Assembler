@@ -168,7 +168,7 @@ void Assembler::PassII()
 		// check for multiply defined label 
 		if(m_inst.IsLabel() && loc == mutiplyDefinedSymbol)
 		{
-			Errors::RecordError();
+			Errors::RecordError(m_inst.GetLabel + " is defined more than once in the program.");
 		}
 
 		// determine if instruction has contents, then print line into translation
