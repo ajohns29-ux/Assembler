@@ -79,7 +79,7 @@ void Assembler::PassI()
 		if (m_inst.IsLabel())
 		{
 			// is label exist, loc is -999
-			if()
+			if(m_symtab.LookupSymbol(m_inst.GetLabel(), loc))
 			{
 				m_symtab.AddSymbol(m_inst.GetLabel(), multiplyDefinedSymbol);
 			}
@@ -166,7 +166,7 @@ void Assembler::PassII()
 		}
 
 		// check for multiply defined label 
-		if(m_inst.IsLabel() && m_)
+		if(m_inst.IsLabel() && )
 		{
 			
 		}
