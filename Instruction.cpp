@@ -103,6 +103,12 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		c = tolower(static_cast<unsigned char>(c));
 	}
 
+	// check for syntax error
+	if(!isalpha(static_cast<unsigned char>(m_Label[0])))
+	{
+		Errors::RecordError(m_Label + " is incorrect label type, labels must begin with letter.");
+	}
+
 	// determine whether opcode is numeric or not
 	m_NumOpCode = 0;
 
