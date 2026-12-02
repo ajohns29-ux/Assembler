@@ -175,6 +175,8 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	}
 	
 	// illegal opcode passed this point, error
+	Errors::RecordError("Illegal Opcode: " + m_OpCode);
+	
 	return Instruction::ST_MachineLanguage;
 
 }
