@@ -179,7 +179,7 @@ void Assembler::PassII()
 			contents = format( "{:012}", contentsValue );
 			if( !m_emul.insertMemory(loc, contentsValue) )
 			{
-				// memory out of bounds
+				Errors::RecordError("Insuffient memory after line: " + line);
 			}
 		}
 		
