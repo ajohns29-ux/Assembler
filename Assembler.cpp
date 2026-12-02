@@ -135,6 +135,8 @@ void Assembler::PassII()
 	cout << "Translation of Program:" << endl;
 	cout << format("{:<15}{:<15}{:<15}", "Location", "Contents", "Original Statement") << endl;
 
+	bool sawEnd = false; 
+	
 	// get each line and parse it
 	for (; ; )
 	{
@@ -142,7 +144,7 @@ void Assembler::PassII()
 		if (!m_facc.GetNextLine(line))
 		{
 			// no more lines to retrieve 
-			return;
+			break;
 		}
 
 		Instruction::InstructionType st = m_inst.ParseInstruction(line);
@@ -151,24 +153,50 @@ void Assembler::PassII()
 		if (st == Instruction::ST_Comment)
 		{
 			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
+			Errors::DisplayErrors();
+			Errors::InitErrorReporting();
 			continue;
 		}
 
 		// if instruction is end statment, check if it is actually the last line
 		if (st == Instruction::ST_End)
 		{
+			sawEnd = true;
 			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
+			Errors::DisplayErrors();
+			Errors::InitErrorReporting();
+
+			bool extra = false;
 			string nextLine = "";
-			if (m_facc.GetNextLine(nextLine))
+
+			while(m_facc.GetNextLine(nextLine))
 			{
-				Errors::RecordError("END should be last line of program.");
+				if(m_inst.ParseInstruction(nextLine) != Instruction::ST_Comment)
+				{
+					extra = true;
+					break;
+				}
 			}
+
+			Errors::InitErrorReporting();
+
+			if(extra)
+			{
+				Errors::RecordError("END must be last statement");
+			}
+
+			Errors::reportErrors();
+			break;
 		}
 
 		// check for multiply defined label 
-		if(m_inst.IsLabel() && loc == mutiplyDefinedSymbol)
+		if(m_inst.IsLabel())
 		{
-			Errors::RecordError(m_inst.GetLabel + " is defined more than once in the program.");
+			int labelLoc = 0;
+			if(!m_symtab.LookupSymbol(m_inst.GetLabel(), labelLoc) && labelLoc == multiplyDefinedSymbol)
+			{
+				Errors::RecordError(m_inst.GetLabel + " is defined more than once in the program.");	
+			}
 		}
 
 		// determine if instruction has contents, then print line into translation
@@ -183,14 +211,24 @@ void Assembler::PassII()
 			}
 		}
 		
-		cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
+		cout << format("{:<15}{:<15}{:<15}", loc, contents, line) << endl;
 
 		loc = m_inst.LocationNextInstruction(loc);
 
-		if(loc >= MEMSZ)
+		if(loc >= Emulator::MEMSZ)
 		{
-			Errors::RecordError("");
+			Errors::RecordError("Too small of memory size to translate program.");
 		}
+
+		Errors::DisplayErrors();
+		Errors::InitErrorReporting();
+	}
+
+	if(sawEnd)
+	{
+		Errors::RecordError("Missing end statement.");
+		Errors::DisplayErrors();
+		Errors::InitErrorReporting();
 	}
 
 	// Add the press to enter to continue
