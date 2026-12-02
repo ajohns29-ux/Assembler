@@ -16,7 +16,7 @@ vector<string> Errors::m_ErrorMsgs;
 
     void Errors::DisplayErrors()
 
-  DESRIPTION
+  DESCRIPTION
 
       This function displays the collected error messages.
       
@@ -51,7 +51,7 @@ void Errors::DisplayErrors( )
 
      a_emsg -> an error message that will be added to the vector of errors
 
-  DESRIPTION
+  DESCRIPTION
 
       This function takes an error message and records it to an vector of errors. 
       
@@ -82,7 +82,7 @@ void Errors::RecordError( string a_emsg )
 
     void Errors::InitErrorReporting()
 
-  DESRIPTION
+  DESCRIPTION
 
       This function initializes error reports. 
       
