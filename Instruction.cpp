@@ -16,7 +16,7 @@ SYNOPSIS
 
 	Instruction::Instruction()
 
-DESRIPTION
+DESCRIPTION
 
 	This function is a constructor to initialize a instruction object.
 
@@ -46,7 +46,7 @@ SYNOPSIS
 
 	Instruction::~Instruction()
 
-DESRIPTION
+DESCRIPTION
 
 	This function is a deconstructor for the instruction class.
 
@@ -79,7 +79,7 @@ SYNOPSIS
 
 	a_line -> the current line to be parsed
 
-DESRIPTION
+DESCRIPTION
 
 	This function determines the instruction type of an instruction by parsing it into its parts.
 
@@ -261,7 +261,7 @@ SYNOPSIS
 
 	&a_line -> current instruction that may have a comment
 
-DESRIPTION
+DESCRIPTION
 
 	This function removes the comments from the current instruction by finding the semicolon and removing everything after it.
 
@@ -306,7 +306,7 @@ SYNOPSIS
 	&a_operand1 -> variable to store the first operand of the instruction
 	&a_operand2 -> variable to store the seconds operand of the instruction
 
-DESRIPTION
+DESCRIPTION
 
 	This function parses a line into label, opcode, and operands using istringstream.
 
@@ -359,7 +359,7 @@ SYNOPSIS
 
 	a_loc -> The current location of the instruction
 
-DESRIPTION
+DESCRIPTION
 
 	This function computes the location of the next instruction based on the opcode.
 
@@ -414,7 +414,7 @@ SYNOPSIS
 
 	a_symtab -> the symbol table of a given assembler
 
-DESRIPTION
+DESCRIPTION
 
 	This function determines the contents in machine language of the next instruction.
 
