@@ -15,7 +15,7 @@
 
      Emulator::Emulator()
 
-  DESRIPTION
+  DESCRIPTION
 
       This function is a constructor that resizes the emulator to have 100000 spaces all set to 0.
 
@@ -48,7 +48,7 @@ Emulator::Emulator()
       a_location -> the location where the contents will be recorded
       a_contents -> value to be recorded into memory
 
-  DESRIPTION
+  DESCRIPTION
 
       This function inserts data into the memory location of the emulator.
 
@@ -82,7 +82,7 @@ bool Emulator::insertMemory(int a_location, long long a_contents)
 
     bool Emulator::RunProgram( )
 
-   DESRIPTION
+   DESCRIPTION
 
        This function runs the program recorded in memory. Each line in memory is split into its parts and the opcode dertermines what happens to the operands.
 
