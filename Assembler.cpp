@@ -186,6 +186,11 @@ void Assembler::PassII()
 		cout << format("{:<15}{:^15}{:>15}", loc, contents, line) << endl;
 
 		loc = m_inst.LocationNextInstruction(loc);
+
+		if(loc >= MEMZ)
+		{
+			Errors::RecordError("");
+		}
 	}
 
 	// Add the press to enter to continue
