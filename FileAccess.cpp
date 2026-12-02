@@ -18,7 +18,7 @@ SYNOPSIS
     argc -> the number of arguments
     *argv[] -> the value of each argument
 
-DESRIPTION
+DESCRIPTION
 
     The function is a constructor that checks that the correct number of files have been used and opens the file containing the assembler input.
 
@@ -61,7 +61,7 @@ SYNOPSIS
 
     FileAccess::~FileAccess()
 
-DESRIPTION
+DESCRIPTION
 
     This function is a deconstructor that ensures that the file will be closed when the program terminates.
 
@@ -93,7 +93,7 @@ SYNOPSIS
 
     &a_line -> current line inside the file
 
-DESRIPTION
+DESCRIPTION
 
     This program gets the next line from the file and checks if the end of the input file has been reached.
 
@@ -130,7 +130,7 @@ SYNOPSIS
 
     void FileAccess::Rewind( )
 
-DESRIPTION
+DESCRIPTION
 
     This function rewinds back to the beginning of the file by clearing flags and moves the pointer back to the start of the file.
 
