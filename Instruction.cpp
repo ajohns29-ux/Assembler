@@ -95,7 +95,10 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	string line = RemoveComment(a_line);
 
 	// Break line into lable, opt code, and up two operands
-	ParseLine(line, m_Label, m_OpCode, m_Operand1, m_Operand2);
+	if(!ParseLine(line, m_Label, m_OpCode, m_Operand1, m_Operand2))
+	{
+		Errors::RecordErrors("Extra statement elements in line: " + line);
+	}
 
 	// allow opcode case non sensitivity
 	for (char& c : m_OpCode)
