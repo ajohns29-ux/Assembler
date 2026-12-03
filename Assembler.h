@@ -30,8 +30,6 @@ public:
     // Run emulator on the translation.
     void RunProgramInEmulator();
 
-    long long FindContents();
-
 private:
 
     FileAccess m_facc;	    // File Access object
