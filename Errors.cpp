@@ -19,16 +19,16 @@ vector<string> Errors::m_ErrorMsgs;
   DESCRIPTION
 
       This function displays the collected error messages.
-      
+
   RETURNS
 
      No return value.
-     
+
   */
   /**/
-void Errors::DisplayErrors( )
+void Errors::DisplayErrors()
 {
-    for(const string &error : m_ErrorMsgs)
+    for (const string& error : m_ErrorMsgs)
     {
         cout << error << endl;
     }
@@ -53,15 +53,15 @@ void Errors::DisplayErrors( )
 
   DESCRIPTION
 
-      This function takes an error message and records it to an vector of errors. 
-      
+      This function takes an error message and records it to an vector of errors.
+
   RETURNS
 
      No return value.
-     
+
   */
   /**/
-void Errors::RecordError( string a_emsg )
+void Errors::RecordError(string a_emsg)
 {
     // ad string to vector
     m_ErrorMsgs.push_back(a_emsg);
@@ -84,15 +84,15 @@ void Errors::RecordError( string a_emsg )
 
   DESCRIPTION
 
-      This function initializes error reports. 
-      
+      This function initializes error reports.
+
   RETURNS
 
      No return value.
-     
+
   */
   /**/
-void Errors::InitErrorReporting( )
+void Errors::InitErrorReporting()
 {
     // reset vector full of error messages
     m_ErrorMsgs.clear();
