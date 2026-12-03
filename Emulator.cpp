@@ -98,7 +98,7 @@ bool Emulator::RunProgram()
     int loc = 100;
 
     cout << "Results from emulating program:" << endl;
-      
+
     while (true)
     {
         // insert instruction into memory and define the parts of the instruction
@@ -124,7 +124,7 @@ bool Emulator::RunProgram()
             continue;
         case 4:
             // check division by zero
-            if(m_memory[operand2] == 0)
+            if (m_memory[operand2] == 0)
             {
                 // error
                 return false;
@@ -184,7 +184,6 @@ bool Emulator::RunProgram()
         default:
             break;
         }
-      
         return false;
     }
 }
