@@ -79,9 +79,9 @@ void Assembler::PassI()
 		if (m_inst.IsLabel())
 		{
 			// is label exist, loc is -999
-			if(m_symtab.LookupSymbol(m_inst.GetLabel(), loc))
+			if (m_symtab.LookupSymbol(m_inst.GetLabel(), loc))
 			{
-				m_symtab.AddSymbol(m_inst.GetLabel(), multiplyDefinedSymbol);
+				m_symtab.AddSymbol(m_inst.GetLabel(), SymbolTable::multiplyDefinedSymbol);
 			}
 			else
 			{
@@ -135,8 +135,8 @@ void Assembler::PassII()
 	cout << "Translation of Program:" << endl;
 	cout << format("{:<15}{:<15}{:<15}", "Location", "Contents", "Original Statement") << endl;
 
-	bool sawEnd = false; 
-	
+	bool sawEnd = false;
+
 	// get each line and parse it
 	for (; ; )
 	{
@@ -169,9 +169,9 @@ void Assembler::PassII()
 			bool extra = false;
 			string nextLine = "";
 
-			while(m_facc.GetNextLine(nextLine))
+			while (m_facc.GetNextLine(nextLine))
 			{
-				if(m_inst.ParseInstruction(nextLine) != Instruction::ST_Comment)
+				if (m_inst.ParseInstruction(nextLine) != Instruction::ST_Comment)
 				{
 					extra = true;
 					break;
@@ -180,7 +180,7 @@ void Assembler::PassII()
 
 			Errors::InitErrorReporting();
 
-			if(extra)
+			if (extra)
 			{
 				Errors::RecordError("END must be last statement");
 			}
@@ -191,32 +191,32 @@ void Assembler::PassII()
 		}
 
 		// check for multiply defined label 
-		if(m_inst.IsLabel())
+		if (m_inst.IsLabel())
 		{
 			int labelLoc = 0;
-			if(m_symtab.LookupSymbol(m_inst.GetLabel(), labelLoc) && labelLoc == SymbolTable::multiplyDefinedSymbol)
+			if (m_symtab.LookupSymbol(m_inst.GetLabel(), labelLoc) && labelLoc == SymbolTable::multiplyDefinedSymbol)
 			{
-				Errors::RecordError(m_inst.GetLabel() + " is defined more than once in the program.");	
+				Errors::RecordError(m_inst.GetLabel() + " is defined more than once in the program.");
 			}
 		}
 
 		// determine if instruction has contents, then print line into translation
 		string contents = "";
-		if( m_inst.HasContents() )
+		if (m_inst.HasContents())
 		{
-			long long contentsValue = m_inst.FindContents( m_symtab );
-			contents = format( "{:012}", contentsValue );
-			if( !m_emul.insertMemory(loc, contentsValue) )
+			long long contentsValue = m_inst.FindContents(m_symtab);
+			contents = format("{:012}", contentsValue);
+			if (!m_emul.insertMemory(loc, contentsValue))
 			{
 				Errors::RecordError("Insuffient memory after line: " + line);
 			}
 		}
-		
+
 		cout << format("{:<15}{:<15}{:<15}", loc, contents, line) << endl;
 
 		loc = m_inst.LocationNextInstruction(loc);
 
-		if(loc >= Emulator::MEMSZ)
+		if (loc >= Emulator::MEMSZ)
 		{
 			Errors::RecordError("Too small of memory size to translate program.");
 		}
@@ -225,7 +225,7 @@ void Assembler::PassII()
 		Errors::InitErrorReporting();
 	}
 
-	if(!sawEnd)
+	if (!sawEnd)
 	{
 		Errors::RecordError("Missing end statement.");
 		Errors::DisplayErrors();
@@ -296,6 +296,6 @@ RETURNS
 void Assembler::RunProgramInEmulator()
 {
 	m_emul.RunProgram();
+	cout << "End of emulation" << endl;
 }
-
 
