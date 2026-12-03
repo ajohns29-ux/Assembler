@@ -3,6 +3,8 @@
 //
 #pragma once
 
+#include "SymTab.h"
+
 // The elements of an instruction.
 class Instruction
 {
@@ -24,11 +26,11 @@ public:
     // Get location of the next instruction
     int LocationNextInstruction(int a_loc);
 
-    long long FindContents( SymbolTable &a_symtabl );
+    long long FindContents(SymbolTable & a_symtabl);
 
     inline bool HasContents()
     {
-        return m_NumOptCode > 0 || m_OpCode == "dc";
+        return m_NumOpCode > 0 || m_OpCode == "dc";
     }
 
     // To access the label
@@ -55,9 +57,9 @@ private:
 
     // Derived values.
     int m_NumOpCode;       // The numerical value of the op code for machine language equivalents.
-    InstructionType m_type;// The type of instruction.
+    InstructionType m_type; // The type of instruction.
 
-    bool m_IsNumericOperand1;// == true if the operand1 is numeric.  Operand 2 should never be numeric.
+    bool m_IsNumericOperand1; // == true if the operand1 is numeric.  Operand 2 should never be numeric.
     int m_Operand1Value;   // The value of the operand1 if it is numeric.
 
     string RemoveComment(const string& a_line);
