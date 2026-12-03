@@ -296,6 +296,5 @@ RETURNS
 void Assembler::RunProgramInEmulator()
 {
 	m_emul.RunProgram();
-	cout << "End of emulation" << endl;
 }
 
