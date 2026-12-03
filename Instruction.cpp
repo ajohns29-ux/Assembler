@@ -213,6 +213,8 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		return ST_MachineLanguage;
 	}
 
+	m_NumOpCode = p->second.code;
+	
 	if (m_NumOpCode == 0)
 	{
 		Errors::RecordError("Illegal op code: " + m_OpCode);
@@ -244,7 +246,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	return ST_MachineLanguage;
 
 	}
-		/* Instruction::InstructionType Instruction::ParseInstruction( string a_line ) /*
+		/* Instruction::InstructionType Instruction::ParseInstruction( string a_line ) */
 
 
 
