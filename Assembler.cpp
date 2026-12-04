@@ -298,6 +298,11 @@ RETURNS
 /**/
 void Assembler::RunProgramInEmulator()
 {
+	if(Errors::HasErrors())
+	{
+		cout << "Errors found, emulation skipped." << endl;
+		return;
+	}
 	m_emul.RunProgram();
 }
 
