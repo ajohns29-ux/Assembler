@@ -26,7 +26,7 @@ public:
     // Get location of the next instruction
     int LocationNextInstruction(int a_loc);
 
-    string FindContents(SymbolTable & a_symtabl);
+	string FindContents(SymbolTable& a_symtab)
 
     inline bool HasContents()
     {
