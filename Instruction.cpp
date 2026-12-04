@@ -380,7 +380,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		// if org, go to address
 		if (m_OpCode == "org")
 		{
-			if(m_IsNumericaOperand1)
+			if(m_IsNumericOperand1)
 			{
 				return m_Operand1Value;
 			}
