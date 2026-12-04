@@ -101,6 +101,13 @@ bool Emulator::RunProgram()
 
     while (true)
     {
+
+        if (loc < 0 || loc >= MEMSZ)
+        {
+          cout << "Program ran outside of memory." << endl;
+          return false;
+        }
+      
         // insert instruction into memory and define the parts of the instruction
         long long instr = m_memory[loc];
         int opcode = int(instr / 10'000'000'000LL);
