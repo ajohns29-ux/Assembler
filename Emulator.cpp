@@ -126,7 +126,7 @@ bool Emulator::RunProgram()
             // check division by zero
             if (m_memory[operand2] == 0)
             {
-                // error
+                cout << "Division by zero error." << endl;
                 return false;
             }
             m_memory[operand1] /= m_memory[operand2];
