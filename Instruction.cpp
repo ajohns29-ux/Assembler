@@ -141,44 +141,45 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 
 		if (m_Operand1.empty())
 		{
+			Errors::RecordError("Missing operand for " + m_OpCode);
 			status = 1;
 		}
-
-		for (char c : m_Operand1)
+		else
 		{
-			if (!isdigit(static_cast<unsigned char>(c)))
-			{
-				status = 1;
+			for (char c : m_Operand1)
+			{	
+				if (!isdigit(static_cast<unsigned char>(c)))
+				{
+					status = 1;
+				}
 			}
-		}
 
-		size_t firstOpPos = m_Operand1.find_first_not_of('0');
+			if(status == 0)
+			{
+				size_t firstOpPos = m_Operand1.find_first_not_of('0');
 
-		string trimmed = "";
+				string trimmed = "";
 
-		if (firstOpPos == string::npos)
-		{
-			trimmed = "0";
-		}
-		else
-		{
-			trimmed = m_Operand1.substr(firstOpPos);
-		}
+				if (firstOpPos == string::npos)
+				{
+					trimmed = "0";
+				}
+				else
+				{
+					trimmed = m_Operand1.substr(firstOpPos);
+				}
 
-		if (trimmed.size() > 5)
-		{
-			status = 2;
-		}
+				if (trimmed.size() > 5)
+				{
+					status = 2;
+				}
+				else
+				{
+					m_Operand1Value = stoi(trimmed);
+				}
+				
+			}
 
-		m_Operand1Value = stoi(trimmed);
-
-
-		if (m_Operand1.empty())
-		{
-			Errors::RecordError("Missing operand for " + m_OpCode);
-		}
-		else
-		{
 			if (status == 1)
 			{
 				Errors::RecordError("Operand of " + m_OpCode + " must be a number.");
@@ -190,11 +191,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 					Errors::RecordError("Operand of " + m_OpCode + " is too large.");
 				}
 			}
-		}
 
-		if (!m_Operand2.empty())
-		{
-			Errors::RecordError("Extra Operands for: " + line);
 		}
 
 		m_IsNumericOperand1 = (status == 0);
@@ -368,16 +365,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	*/
 	/**/
 	int Instruction::LocationNextInstruction(int a_loc)
-	{
-		// turn the first operand into a integer, only if it is a number
-		int opInt = 0;
-
-		if (!m_Operand1.empty() && isdigit(static_cast<unsigned char>(m_Operand1[0])))
-		{
-			// operand 1 is a digit, translate to integer
-			opInt = stoi(m_Operand1);
-		}
-
+	{		
 		// if define constant, allocate space 
 		if (m_OpCode == "ds")
 		{
@@ -422,7 +410,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 
 	*/
 	/**/
-	long long Instruction::FindContents(SymbolTable& a_symtab)
+	string Instruction::FindContents(SymbolTable& a_symtab)
 	{
 		// if current instruction is defining a constant just return the value of the constant
 		if (m_OpCode == "dc")
