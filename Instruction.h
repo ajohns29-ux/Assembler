@@ -30,7 +30,7 @@ public:
 
     inline bool HasContents()
     {
-        return m_NumOpCode > 0 || m_OpCode == "dc";
+        return !m_OpCode.empty() && m_OpCode != "ds" && m_OpCode != "org" && m_OpCode != "end";
     }
 
     // To access the label
