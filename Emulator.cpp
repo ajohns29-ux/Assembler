@@ -184,6 +184,8 @@ bool Emulator::RunProgram()
         default:
             break;
         }
+
+        cout << "Emulator failed to complete." << endl;
         return false;
     }
 }
