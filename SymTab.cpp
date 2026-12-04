@@ -105,14 +105,12 @@ RETURNS
 bool SymbolTable::LookupSymbol(const string& a_symbol, int& a_loc)
 {
     // iterate through symbol table 
-    for (auto p = m_symbolTable.cbegin(); p != m_symbolTable.cend(); p++)
+    auto p = m_symbolTable.find(a_symbol);
+    if (p == m_symbolTable.end())
     {
-        if(a_symbol = p->first)
-        {
-            a_loc = p->second;
-            return true;
-        }
+        return false;
     }
-    return false;
+    a_loc = p->second;
+    return true;
 }
 /* bool SymbolTable::LookupSymbol( const string &a_symbol, int &a_loc) */
