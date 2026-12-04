@@ -214,12 +214,6 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	}
 
 	m_NumOpCode = p->second.code;
-	
-	if (m_NumOpCode == 0)
-	{
-		Errors::RecordError("Illegal op code: " + m_OpCode);
-		return ST_MachineLanguage;
-	}
 
 	int count = (!m_Operand1.empty()) + (!m_Operand2.empty());
 
