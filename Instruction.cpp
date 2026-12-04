@@ -399,6 +399,33 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 
 
 
+static string OperandField(const string& a_operand, SymbolTable& a_symtab)
+{
+	if (a_operand.empty())
+	{
+		return "00000";
+	}
+
+	int location = 0;
+	if (!a_symtab.LookupSymbol(a_operand, location))
+	{
+		Errors::RecordError("Undefined label: " + a_operand);
+		return "?????";
+	}
+
+	if (location == SymbolTable::multiplyDefinedSymbol)
+	{
+		return "?????";   // the multiply defined error is reported separately
+	}
+
+	return format("{:05}", location);
+}
+
+
+
+
+
+
 	/**/
 	/*
 
@@ -434,13 +461,15 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 			return format("{:012}", m_Operand1Value);
 		}
 
+		string opCodeField = "";
+		
 		if(m_NumOpCode > 0)
 		{
-			string opCodeField = format("{:02}", m_NumOpCode);
+			opCodeField = format("{:02}", m_NumOpCode);
 		}
 		else
 		{
-			string opCodeField = "??";
+			opCodeField = "??";
 		}
 		
 		return opCodeField + OperandField(m_Operand1, a_symtab) + OperandField(m_Operand2, a_symtab);
@@ -448,26 +477,5 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	/* 	long long Instruction::FindContents( SymbolTable &a_symtab) */
 
 
-static string OperandField(const string& a_operand, SymbolTable& a_symtab)
-{
-	if (a_operand.empty())
-	{
-		return "00000";
-	}
-
-	int location = 0;
-	if (!a_symtab.LookupSymbol(a_operand, location))
-	{
-		Errors::RecordError("Undefined label: " + a_operand);
-		return "?????";
-	}
-
-	if (location == SymbolTable::multiplyDefinedSymbol)
-	{
-		return "?????";   // the multiply defined error is reported separately
-	}
-
-	return format("{:05}", location);
-}
 
 
