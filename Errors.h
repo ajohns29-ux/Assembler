@@ -22,9 +22,13 @@ public:
     // Displays the collected error message.
     static void DisplayErrors();
 
+    static bool HasErrors();
+
 private:
 
     static vector<string> m_ErrorMsgs;
+
+    bool m_Errors;
 
 };
 #endif
