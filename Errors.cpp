@@ -5,6 +5,11 @@
 vector<string> Errors::m_ErrorMsgs;
 
 
+Errors::Errors()
+{
+   m_Errors = false;
+}
+
 /**/
   /*
 
@@ -65,6 +70,8 @@ void Errors::RecordError(string a_emsg)
 {
     // ad string to vector
     m_ErrorMsgs.push_back(a_emsg);
+
+    m_Errors = true;
 }
 /*  void RecordError( string a_emsg ) */
 
@@ -98,3 +105,10 @@ void Errors::InitErrorReporting()
     m_ErrorMsgs.clear();
 }
 /*  void Errors::InitErrorReporting() */
+
+
+
+bool Errors::HasErrors()
+{
+    return m_Errors;
+}
