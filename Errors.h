@@ -28,7 +28,7 @@ private:
 
     static vector<string> m_ErrorMsgs;
 
-    bool m_Errors;
+    static bool m_Errors;
 
 };
 #endif
