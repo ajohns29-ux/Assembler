@@ -415,36 +415,47 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		// if current instruction is defining a constant just return the value of the constant
 		if (m_OpCode == "dc")
 		{
-			return m_Operand1Value;
+			if(!m_IsNumericOperand1)
+			{
+				return string(12, '?');
+			}
+			return format("{:012}", m_Operand1Value);
 		}
 
-		// if operands have values, retrieve them from symbol table
-		int opOneNum = 0;
-		int opTwoNum = 0;
-
-		if (!m_Operand1.empty() && !a_symtab.LookupSymbol(m_Operand1, opOneNum))
+		if(m_NumOpCode > 0)
 		{
-			Errors::RecordError("Undefined label: " + m_Operand1);
+			string opCodeField = format("{:02}", m_NumOpCode);
 		}
-
-		if (!m_Operand2.empty() && !a_symtab.LookupSymbol(m_Operand2, opTwoNum))
+		else
 		{
-			Errors::RecordError("Undefined label: " + m_Operand2);
+			string opCodeField = "??";
 		}
-
-		if (opOneNum == SymbolTable::multiplyDefinedSymbol)
-		{
-			opOneNum = 0;
-		}
-
-		if (opTwoNum == SymbolTable::multiplyDefinedSymbol)
-		{
-			opTwoNum = 0;
-		}
-
-		// combine opcode, operand1, operand2 and return
-		return (m_NumOpCode * 10'000'000'000LL) + (opOneNum * 100'000LL) + opTwoNum;
-
+		
+		return opCodeField + OperandField(m_Operand1, a_symtab) + OperandField(m_Operand2, a_symtab);
 	}
 	/* 	long long Instruction::FindContents( SymbolTable &a_symtab) */
+
+
+static string OperandField(const string& a_operand, SymbolTable& a_symtab)
+{
+	if (a_operand.empty())
+	{
+		return "00000";
+	}
+
+	int location = 0;
+	if (!a_symtab.LookupSymbol(a_operand, location))
+	{
+		Errors::RecordError("Undefined label: " + a_operand);
+		return "?????";
+	}
+
+	if (location == SymbolTable::multiplyDefinedSymbol)
+	{
+		return "?????";   // the multiply defined error is reported separately
+	}
+
+	return format("{:05}", location);
+}
+
 
