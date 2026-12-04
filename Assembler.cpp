@@ -204,11 +204,14 @@ void Assembler::PassII()
 		string contents = "";
 		if (m_inst.HasContents())
 		{
-			long long contentsValue = m_inst.FindContents(m_symtab);
-			contents = format("{:012}", contentsValue);
-			if (!m_emul.insertMemory(loc, contentsValue))
+			contents = m_inst.FindContents(m_symtab);
+			
+			if (contents.find('?') == string::npos)
 			{
-				Errors::RecordError("Insuffient memory after line: " + line);
+				if(!m_emul.insertMemory(loc, stoll(contents)))
+				{
+					Errors::RecordError("Insuffient memory after line: " + line);
+				}
 			}
 		}
 
