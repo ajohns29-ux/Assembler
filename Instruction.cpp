@@ -194,6 +194,11 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 
 		}
 
+		if (!m_Operand2.empty())
+		{
+   	 		Errors::RecordError("Extra operands for " + m_OpCode);
+		}
+		
 		m_IsNumericOperand1 = (status == 0);
 
 		return ST_AssemblerInstr;
@@ -369,13 +374,20 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 		// if define constant, allocate space 
 		if (m_OpCode == "ds")
 		{
-			return a_loc + opInt;
+			return a_loc + m_Operand1Value;
 		}
 
 		// if org, go to address
 		if (m_OpCode == "org")
 		{
-			return opInt;
+			if(m_IsNumericaOperand1)
+			{
+				return m_Operand1Value;
+			}
+			else
+			{
+				return a_loc;
+			}
 		}
 
 		// if else, plus 1
