@@ -1,6 +1,3 @@
-//
-//  Implementation of file access class.
-//
 #include "stdafx.h"
 #include "FileAccess.h"
 
@@ -15,8 +12,8 @@ SYNOPSIS
 
     FileAccess::FileAccess( int argc, char *argv[] )
 
-    argc -> the number of arguments
-    *argv[] -> the value of each argument
+    argc -> the number of arguments.
+    *argv[] -> the value of each argument.
 
 DESCRIPTION
 
@@ -24,7 +21,7 @@ DESCRIPTION
 
 RETURNS
 
-    No return value
+    No return value.
 
 */
 /**/
@@ -36,7 +33,7 @@ FileAccess::FileAccess(int argc, char* argv[])
         exit(1);
     }
 
-    // Open the file.  One might question if this is the best place to open the file.
+    // Open the file. 
     m_sfile.open(argv[1], ios::in);
 
     // If the open failed, report the error and terminate.
@@ -67,7 +64,7 @@ DESCRIPTION
 
 RETURNS
 
-    No return value
+    No return value.
 
 */
 /**/
