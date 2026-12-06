@@ -222,9 +222,10 @@ void Assembler::PassII()
 			break;
 		}
 
-		// if 
+		// if the current instruction has a label, check if it is defined twice. 
 		if (m_inst.IsLabel())
 		{
+			// create temp int to hold location of variable, if it equals constant of mutiply defined symbols record an error.
 			int labelLoc = 0;
 			if (m_symtab.LookupSymbol(m_inst.GetLabel(), labelLoc) && labelLoc == SymbolTable::multiplyDefinedSymbol)
 			{
@@ -232,17 +233,19 @@ void Assembler::PassII()
 			}
 		}
 
-		// determine if instruction has contents, then print line into translation
+		// if the string has contents, find them.
 		string contents = "";
 		if (m_inst.HasContents())
 		{
 			contents = m_inst.FindContents(m_symtab);
-			
+
+			// if contents does not contain '?', try to insert it into memory with its location 
 			if (contents.find('?') == string::npos)
 			{
 				if(!m_emul.insertMemory(loc, stoll(contents)))
 				{
-					Errors::RecordError("Insuffient memory after line: " + line);
+					// 
+					Errors::RecordError("Insufficient memory after line: " + line);
 				}
 			}
 		}
