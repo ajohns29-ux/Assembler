@@ -25,7 +25,7 @@ class Emulator
     
     private:
 
-        // Memory for the Duck2200
+        // Memory for the Duck2200.
         vector<long long> m_memory;  	
 };
 
