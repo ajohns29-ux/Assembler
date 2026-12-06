@@ -135,5 +135,5 @@ bool Errors::HasErrors()
 {
     return m_Errors;
 }
-/*  void Errors::InitErrorReporting() */
+/*  bool Errors::HasErrors() */
 
