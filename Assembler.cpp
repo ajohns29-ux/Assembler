@@ -14,8 +14,8 @@ SYNOPSIS
 
 	Assembler::Assembler(int argc, char* argv[]) : m_facc(arg, argv))
 
-	argc -> the number of arguments being passed 
-	*argv[] -> an array that holds the name of each argument
+	argc -> the number of arguments being passed.
+	*argv[] -> an array that holds the name of each argument.
 	
 
 DESCRIPTION
@@ -78,8 +78,7 @@ void Assembler::PassI()
 		string line = "";
 		if (!m_facc.GetNextLine(line))
 		{
-			// If there are no more lines, we are missing an end statement.
-			// We will let this error be reported by Pass II.
+			// Missing an end statement that will be recorded as error in PassII.
 			return;
 		}
 
@@ -87,24 +86,21 @@ void Assembler::PassI()
 		Instruction::InstructionType st = m_inst.ParseInstruction(line);
 
 		// If this is an end statement, there is nothing left to do in pass I.
-		// Pass II will determine if the end is the last statement and report an error if it isn't.
 		if (st == Instruction::ST_End)
 		{
 			return;
 		}
 
-		// Labels can only be on machine language and assembler language
-		// instructions.  So, skip comments.
+		// If this is a comment, assembler will skip it.
 		if (st == Instruction::ST_Comment)
 		{
 			continue;
 		}
 
-		// If the instruction has a label, record it and its location in the
-		// symbol table.
+		// If the instruction has a label, record it and its location in the symbol table.
 		if (m_inst.IsLabel())
 		{
-			// is label exist, loc is -999
+			// if label already exists, second occurence goes in with const variable, add label and location normally otherwise.
 			if (m_symtab.LookupSymbol(m_inst.GetLabel(), loc))
 			{
 				m_symtab.AddSymbol(m_inst.GetLabel(), SymbolTable::multiplyDefinedSymbol);
@@ -149,10 +145,10 @@ RETURNS
 void Assembler::PassII()
 {
 
-	// bring pointer back to beginning before start
+	// bring pointer back to beginning of the file with the program.
 	m_facc.Rewind();
 
-	// reset errors vector
+	// reset errors vector.
 	Errors::InitErrorReporting();
 
 	int loc = 0;
