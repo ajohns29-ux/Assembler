@@ -1,7 +1,7 @@
 #include "stdafx.h"
-
 #include "Errors.h"
 
+// declare a vector of error messages and boolean to see if errors have been detected.
 vector<string> Errors::m_ErrorMsgs;
 bool Errors::m_Errors = false;
 
