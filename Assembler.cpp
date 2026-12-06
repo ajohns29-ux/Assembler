@@ -148,27 +148,30 @@ void Assembler::PassII()
 	// bring pointer back to beginning of the file with the program.
 	m_facc.Rewind();
 
-	// reset errors vector.
+	// reset errors vector before the start of PassII.
 	Errors::InitErrorReporting();
 
+	// location still needs to be calculating to translate the program.
 	int loc = 0;
 
-	// print header of translation
+	// print header of translation.
 	cout << "Translation of Program:" << endl;
 	cout << format("{:<15}{:<15}{:<15}", "Location", "Contents", "Original Statement") << endl;
 
+	// boolean that determines whether the "end" was found.
 	bool sawEnd = false;
 
-	// get each line and parse it
+	// get each line and parse it.
 	for (; ; )
 	{
 		string line = "";
 		if (!m_facc.GetNextLine(line))
 		{
-			// no more lines to retrieve 
+			// no more lines to retrieve.
 			break;
 		}
 
+		// parse instruction and determine its instruction type.
 		Instruction::InstructionType st = m_inst.ParseInstruction(line);
 
 		// if comment, just print the line and continue
