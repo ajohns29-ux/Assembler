@@ -47,6 +47,8 @@ FileAccess::FileAccess(int argc, char* argv[])
 
 
 
+
+
 /**/
 /*
 
@@ -77,6 +79,8 @@ FileAccess::~FileAccess()
 
 
 
+
+
 /**/
 /*
 
@@ -88,7 +92,7 @@ SYNOPSIS
 
     bool FileAccess::GetNextLine( string &a_line)
 
-    &a_line -> current line inside the file
+    &a_line -> current line inside the file.
 
 DESCRIPTION
 
@@ -116,12 +120,14 @@ bool FileAccess::GetNextLine(string& a_line)
 
 
 
+
+
 /**/
 /*
 
 NAME
 
-    FileAccess::rewind( )
+    FileAccess::Rewind( )
 
 SYNOPSIS
 
@@ -133,7 +139,7 @@ DESCRIPTION
 
 RETURNS
 
-    No return value
+    No return value.
 
 */
 /**/
