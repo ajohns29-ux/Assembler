@@ -24,7 +24,7 @@ DESCRIPTION
 	
 RETURNS
 
-	No return value
+	No return value.
 
 */
 /**/
@@ -62,7 +62,7 @@ DESCRIPTION
 
 RETURNS
 
-	No return value
+	No return value.
 
 */
 /**/
@@ -134,11 +134,11 @@ SYNOPSIS
 
 DESCRIPTION
 
-	This function runs the progam with the symbols and their locations known.
+	This function translates the progam and displays a table of each instructions location, translation, and original line. 
 
 RETURNS
 
-	No return value
+	No return value.
 
 */
 /**/
@@ -174,7 +174,7 @@ void Assembler::PassII()
 		// parse instruction and determine its instruction type.
 		Instruction::InstructionType st = m_inst.ParseInstruction(line);
 
-		// if comment, just print the line and display potential errors inside of ParseInstruction.
+		// if comment, just print the line without location or contents and display potential errors inside of ParseInstruction.
 		if (st == Instruction::ST_Comment)
 		{
 			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
@@ -186,7 +186,7 @@ void Assembler::PassII()
 		// if instruction is end statment, check if it is actually the last line.
 		if (st == Instruction::ST_End)
 		{
-			// "end" was seen, print the line of the translation, and print potential errors found in ParseInstruction.
+			// "end" was seen, print line without a location or translation, and print potential errors found in ParseInstruction.
 			sawEnd = true;
 			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
 			Errors::DisplayErrors();
@@ -239,30 +239,35 @@ void Assembler::PassII()
 		{
 			contents = m_inst.FindContents(m_symtab);
 
-			// if contents does not contain '?', try to insert it into memory with its location 
+			// if contents does not contain '?', try to insert it into memory with its location.
 			if (contents.find('?') == string::npos)
 			{
 				if(!m_emul.insertMemory(loc, stoll(contents)))
 				{
-					// 
+					// current location is not in range for the computer, record error message.
 					Errors::RecordError("Insufficient memory after line: " + line);
 				}
 			}
 		}
 
+		// print current instruction's location, contents / translation, and orginal statement into the table.
 		cout << format("{:<15}{:<15}{:<15}", loc, contents, line) << endl;
 
+		// find the location of the next instruction.
 		loc = m_inst.LocationNextInstruction(loc);
 
+		// if the location found is larger than the computer memory space, record an error. 
 		if (loc >= Emulator::MEMSZ)
 		{
 			Errors::RecordError("Too small of memory size to translate program.");
 		}
 
+		// print any errors in vector and remove them. 
 		Errors::DisplayErrors();
 		Errors::InitErrorReporting();
 	}
 
+	// end was not seen, display error and reset the vector.
 	if (!sawEnd)
 	{
 		Errors::RecordError("Missing end statement.");
@@ -270,9 +275,8 @@ void Assembler::PassII()
 		Errors::InitErrorReporting();
 	}
 
-	// Add the press to enter to continue
+	// add divider between translation and emulator.
 	cout << string(50, '_') << endl;
-
 	cout << endl << "Press Enter to continue...";
 	string userInput;
 	getline(cin, userInput);
@@ -295,11 +299,11 @@ SYNOPSIS
 
 DESCRIPTION
 
-	This function displays the symbols in the symbol table for the current Assembler.
+	This function calls the current Assembler's symbol table object to display the symbols in the symbol table. 
 
 RETURNS
 
-	No return value
+	No return value.
 
 */
 /**/
@@ -323,21 +327,24 @@ SYNOPSIS
 
 DESCRIPTION
 
-	This function emulates the program and allows for the VC1620 to run machine language code.
-
+	This function calls the current Assembler's emulator to run the program it has in memory only if it is error free.
+	
 RETURNS
 
-	No return value
+	No return value.
 
 */
 /**/
 void Assembler::RunProgramInEmulator()
 {
+	// if the assembler had any errors after running PassII, emulator is skipped.
 	if(Errors::HasErrors())
 	{
 		cout << "Errors found, emulation skipped." << endl;
 		return;
 	}
+
+	// no errors, print emulation.
 	m_emul.RunProgram();
 }
 
