@@ -1,10 +1,12 @@
 //
-//		Emulator class - supports the emulation of VC1620 programs
+//		Emulator class, supports the emulation of VC1620 programs. This class stores the memory of the instructions. 
 //
-#ifndef _EMULATOR_H      // UNIX way of preventing multiple inclusions.
+
+// UNIX way of preventing multiple inclusions.
+#ifndef _EMULATOR_H      
 #define _EMULATOR_H
 
-// class that stores the memory of the instructions
+// 
 class Emulator
 {
 public:
