@@ -1,34 +1,38 @@
 //
-// Class to manage error reporting.
+// Class to manage error reporting. This class that holds errors while running the assembler.
 //
-#ifndef _ERRORS_H    // avoids multiple inclusions of Errors.h 
+
+// avoids multiple inclusions of Errors.h 
+#ifndef _ERRORS_H    
 #define _ERRORS_H
 
 #include <string>
 #include <vector>
 
-// class that holds errors while running the assembler
 class Errors
 {
 
-public:
+    public:
+    
+        // Initializes error reports.
+        static void InitErrorReporting();
+    
+        // Records an error message.
+        static void RecordError(string a_emsg);
+    
+        // Displays the collected error message.
+        static void DisplayErrors();
 
-    // Initializes error reports.
-    static void InitErrorReporting();
+        // determines whether the assembler has errors. 
+        static bool HasErrors();
+    
+    private:
 
-    // Records an error message.
-    static void RecordError(string a_emsg);
+        // vector to holds the errors of the assembler.
+        static vector<string> m_ErrorMsgs;
 
-    // Displays the collected error message.
-    static void DisplayErrors();
-
-    static bool HasErrors();
-
-private:
-
-    static vector<string> m_ErrorMsgs;
-
-    static bool m_Errors;
+        // boolean to check whether an error has been recorded.
+        static bool m_Errors;
 
 };
 #endif
