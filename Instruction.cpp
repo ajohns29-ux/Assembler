@@ -285,7 +285,7 @@ SYNOPSIS
 
 	string Instruction::RemoveComment(const string& a_line)
 
-	&a_line -> current instruction that may have a comment
+	&a_line -> current instruction that may have a comment.
 
 DESCRIPTION
 
@@ -299,14 +299,17 @@ RETURNS
 /**/
 string Instruction::RemoveComment(const string& a_line)
 {
+	// find the position of the semicolon.
 	size_t pos = a_line.find(';');
 
+	// if no position was found, line had no comment so return the line as normal.
 	if (pos == string::npos)
 	{
 		return a_line;
 	}
-	string temp = a_line;
 
+	// otherwise, removed everything beyond the comment and return it.
+	string temp = a_line;
 	return temp.erase(pos);
 }
 /* string Instruction::RemoveComment(const string& a_line) */
@@ -326,11 +329,11 @@ SYNOPSIS
 
 	bool Instruction::ParseLine(string a_line, string &a_label, string& a_opcode, string& a_operand1, string &a_operand2)
 
-	a_line -> current line of instruction
-	&a_label -> variable to store the label of the instruction
-	&a_opcode -> variable to store the opcode of the instruction
-	&a_operand1 -> variable to store the first operand of the instruction
-	&a_operand2 -> variable to store the seconds operand of the instruction
+	a_line -> current line of instruction.
+	&a_label -> variable to store the label of the instruction.
+	&a_opcode -> variable to store the opcode of the instruction.
+	&a_operand1 -> variable to store the first operand of the instruction.
+	&a_operand2 -> variable to store the seconds operand of the instruction.
 
 DESCRIPTION
 
@@ -344,26 +347,29 @@ RETURNS
 /**/
 bool Instruction::ParseLine(string a_line, string& a_label, string& a_opcode, string& a_operand1, string& a_operand2)
 {
-	// Replace commas with blanks.  I will leave this for you to figure out how to do it.
+	// Replace commas with blanks. 
 	replace(a_line.begin(), a_line.end(), ',', ' ');
 
-	// create istring stream object with line and declare string arguments 
+	// create istring stream object with line and declare string arguments.
 	istringstream ins(a_line);
 	a_label = a_opcode = a_operand1 = a_operand2 = "";
 
-	// if there is no instruction, nothing to parse
+	// if there is no instruction, nothing to parse.
 	if (a_line.empty()) return true;
 
+	// create string to take in any extra characters after operand2.
 	string extra = "";
 
-	// if first character is not a space or a tab, there is a label
-	// using istringstream object, retrieve the label, opcode, and operands
+	// if first character is not a space or a tab, there is a label. 
 	if (a_line[0] != ' ' && a_line[0] != '\t')
 	{
 		ins >> a_label;
 	}
+
+	// using istringstream object, retrieve the label, opcode, and operands
 	ins >> a_opcode >> a_operand1 >> a_operand2 >> extra;
 
+	// return whether or not any extra characters were present after operand2
 	return extra == "";
 }
 /* bool Instruction::ParseLine(string a_line, string &a_label, string& a_opcode, string& a_operand1, string &a_operand2 ) */
