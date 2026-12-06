@@ -1,16 +1,41 @@
-//
-//      Implementation of the Assembler class.
-//
 #include "stdafx.h"
 #include "Assembler.h"
 #include "Errors.h"
 
-// Constructor for the assembler.  Note: we are passing argc and argv to the file access constructor.
-// See main program.  
+
+/**/
+/*
+
+NAME
+
+	Assmbler::Assembler()
+
+SYNOPSIS
+
+	Assembler::Assembler(int argc, char* argv[]) : m_facc(arg, argv))
+
+	argc -> the number of arguments being passed 
+	*argv[] -> an array that holds the name of each argument
+	
+
+DESCRIPTION
+
+	This is a constructor that creates an Assembler object and also creates a file access object for the assembler.
+	
+RETURNS
+
+	No return value
+
+*/
+/**/
 Assembler::Assembler(int argc, char* argv[]) : m_facc(argc, argv)
 {
 	// Nothing else to do here at this point.
 }
+/* Assembler::Assembler(int argc, char* argc[] : m_facc(argc, argv) */
+
+
+
 
 // Destructor currently does nothing.  You might need to add something as you develope this project.  If not, we can delete it.
 Assembler::~Assembler()
@@ -43,7 +68,8 @@ RETURNS
 /**/
 void Assembler::PassI()
 {
-	int loc = 0;        // Tracks the location of the instructions to be generated.
+	// Tracks the location of the instructions to be generated.
+	int loc = 0;        
 
 	// Successively process each line of source code.
 	for (; ; )
