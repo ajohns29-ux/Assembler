@@ -22,6 +22,6 @@ int main(int argc, char* argv[])
     // Run the emulator on the translation of the assembler language program that was generated in Pass II.
     assem.RunProgramInEmulator();
 
-    // run was successful
+    // Run was successful.
     return 0;
 }
