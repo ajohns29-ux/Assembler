@@ -100,7 +100,7 @@ void Errors::RecordError(string a_emsg)
   /**/
 void Errors::InitErrorReporting()
 {
-    // reset vector full of error messages
+    // reset vector full of error messages.
     m_ErrorMsgs.clear();
 }
 /*  void Errors::InitErrorReporting() */
