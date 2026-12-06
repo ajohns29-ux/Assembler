@@ -2,6 +2,7 @@
 //		Assembler class.  This is a container for all the components that make up the assembler. 
 //      This class runs an assembler, accesses it's symbol table, and use it's emulator.
 //		
+
 #pragma once 
 
 #include "SymTab.h"
