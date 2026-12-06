@@ -174,7 +174,7 @@ void Assembler::PassII()
 		// parse instruction and determine its instruction type.
 		Instruction::InstructionType st = m_inst.ParseInstruction(line);
 
-		// if comment, just print the line and continue
+		// if comment, just print the line and display potential errors inside of ParseInstruction.
 		if (st == Instruction::ST_Comment)
 		{
 			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
@@ -183,39 +183,46 @@ void Assembler::PassII()
 			continue;
 		}
 
-		// if instruction is end statment, check if it is actually the last line
+		// if instruction is end statment, check if it is actually the last line.
 		if (st == Instruction::ST_End)
 		{
+			// "end" was seen, print the line of the translation, and print potential errors found in ParseInstruction.
 			sawEnd = true;
 			cout << format("{:<15}{:<15}{:<15}", "", "", line) << endl;
 			Errors::DisplayErrors();
 			Errors::InitErrorReporting();
 
+			// create boolean to determine whether the end statement was at the end.
 			bool extra = false;
-			string nextLine = "";
 
+			// go through any remaining lines of the program using a temp string.
+			string nextLine = "";
 			while (m_facc.GetNextLine(nextLine))
 			{
 				if (m_inst.ParseInstruction(nextLine) != Instruction::ST_Comment)
 				{
+					// line of code below the end instruction that is not a comment, not allowed.
 					extra = true;
 					break;
 				}
 			}
 
+			// ParseInstrucion above may have added errors for lines that don't print in the translation, so reset the vector of errors.
 			Errors::InitErrorReporting();
 
-			if (extra)
+			// if there is a non comment line after the end instruction record an error. 
+			if(extra)
 			{
 				Errors::RecordError("END must be last statement");
 			}
 
+			// display it and reset vector of errors for next instruction.
 			Errors::DisplayErrors();
 			Errors::InitErrorReporting();
 			break;
 		}
 
-		// check for multiply defined label 
+		// if 
 		if (m_inst.IsLabel())
 		{
 			int labelLoc = 0;
