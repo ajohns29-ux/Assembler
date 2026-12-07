@@ -1,32 +1,30 @@
 //
-//		Symbol table class that stores all the symbols and their locations.
+//		Symbol table class that stores all the symbols and their locations. This class allows full details of symbols in assmbler to be in one place
 //
+
 #pragma once
 
-// Allows full details of symbols in assmbler to be in one place
+
 class SymbolTable
 {
 
 public:
 
-    // Get rid of constructor and destructor later if you don't need them.
-    SymbolTable() {};
-    ~SymbolTable() {};
-
     // Add a new symbol to the symbol table.
-    void AddSymbol(const string& a_symbol, int a_loc);
+    void AddSymbol(const string &a_symbol, int a_loc);
 
     // Display the symbol table.
     void DisplaySymbolTable();
 
     // Lookup a symbol in the symbol table.
-    bool LookupSymbol(const string& a_symbol, int& a_loc);
+    bool LookupSymbol(const string &a_symbol, int &a_loc);
 
+    // const variable to assign when a symbol is shown more than once.
     static constexpr int multiplyDefinedSymbol = -999;
 
 private:
 
-    // This is the actual symbol table.  The symbol is the key to the map.  The value is the location.
+    // Actual symbal table, symbol is the key and the location is the value.
     map<string, int> m_symbolTable;
 
 };
