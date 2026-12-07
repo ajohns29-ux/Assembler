@@ -41,7 +41,7 @@ Emulator::Emulator()
 
   SYNOPSIS
 
-    bool Emulator::insertMemory( int a_location, long long a_contents )
+    bool Emulator::insertMemory(int a_location, long long a_contents)
 
       a_location -> the location where the contents will be stored.
       a_contents -> value to be recorded into memory.
@@ -68,7 +68,7 @@ bool Emulator::insertMemory(int a_location, long long a_contents)
     m_memory[a_location] = a_contents;
     return true;
 }
-/*     bool Emulator::insertMemory( int a_location, long long a_contents ) */
+/*     bool Emulator::insertMemory(int a_location, long long a_contents) */
 
 
 
@@ -77,11 +77,11 @@ bool Emulator::insertMemory(int a_location, long long a_contents)
 
    NAME
 
-    Emulator::RunProgram( )
+    Emulator::RunProgram()
 
    SYNOPSIS
 
-    bool Emulator::RunProgram( )
+    bool Emulator::RunProgram()
 
    DESCRIPTION
 
@@ -210,4 +210,4 @@ bool Emulator::RunProgram()
         return false;
     }
 }
-/*   bool Emulator::RunProgram( ) */
+/*   bool Emulator::RunProgram() */
