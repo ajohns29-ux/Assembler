@@ -31,7 +31,7 @@ bool Errors::m_Errors = false;
 void Errors::DisplayErrors()
 {
     // loop through vector of error messages and print them. 
-    for (const string& error : m_ErrorMsgs)
+    for (const string &error : m_ErrorMsgs)
     {
         cout << error << endl;
     }
@@ -50,7 +50,7 @@ void Errors::DisplayErrors()
 
   SYNOPSIS
 
-     void Errors::RecordError( string a_emsg )
+     void Errors::RecordError(string a_emsg)
 
      a_emsg -> an error message that will be added to the vector of errors.
 
@@ -72,7 +72,7 @@ void Errors::RecordError(string a_emsg)
     // boolean is true since there was an error in the program.
     m_Errors = true;
 }
-/*  void RecordError( string a_emsg ) */
+/*  void RecordError(string a_emsg) */
 
 
 
