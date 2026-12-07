@@ -37,12 +37,6 @@ Assembler::Assembler(int argc, char* argv[]) : m_facc(argc, argv)
 
 
 
-// Destructor currently does nothing.  You might need to add something as you develope this project.  If not, we can delete it.
-Assembler::~Assembler()
-{
-}
-
-
 
 
 /**/
