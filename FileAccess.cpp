@@ -10,7 +10,7 @@ NAME
 
 SYNOPSIS
 
-    FileAccess::FileAccess( int argc, char *argv[] )
+    FileAccess::FileAccess(int argc, char *argv[])
 
     argc -> the number of arguments.
     *argv[] -> the value of each argument.
@@ -43,7 +43,7 @@ FileAccess::FileAccess(int argc, char* argv[])
         exit(1);
     }
 }
-/* FileAccess::FileAccess( int argc, char *argv[] ) */
+/* FileAccess::FileAccess(int argc, char *argv[]) */
 
 
 
@@ -75,7 +75,7 @@ FileAccess::~FileAccess()
     // Not that necessary in that the file will be closed when the program terminates, but good form.
     m_sfile.close();
 }
-/* FileAccess::~FileAccess( ) */
+/* FileAccess::~FileAccess() */
 
 
 
@@ -90,9 +90,9 @@ NAME
 
 SYNOPSIS
 
-    bool FileAccess::GetNextLine( string &a_line)
+    bool FileAccess::GetNextLine(string &a_line)
 
-    &a_line -> current line inside the file.
+    a_line -> current line inside the file.
 
 DESCRIPTION
 
@@ -104,7 +104,7 @@ RETURNS
 
 */
 /**/
-bool FileAccess::GetNextLine(string& a_line)
+bool FileAccess::GetNextLine(string &a_line)
 {
     // If there is no more data, return false.
     if (m_sfile.eof()) {
@@ -116,7 +116,7 @@ bool FileAccess::GetNextLine(string& a_line)
     // Return indicating success.
     return true;
 }
-/* bool FileAccess::GetNextLine( string &a_line ) */
+/* bool FileAccess::GetNextLine(string &a_line) */
 
 
 
@@ -127,11 +127,11 @@ bool FileAccess::GetNextLine(string& a_line)
 
 NAME
 
-    FileAccess::Rewind( )
+    FileAccess::Rewind()
 
 SYNOPSIS
 
-    void FileAccess::Rewind( )
+    void FileAccess::Rewind()
 
 DESCRIPTION
 
@@ -149,4 +149,4 @@ void FileAccess::Rewind()
     m_sfile.clear();
     m_sfile.seekg(0, ios::beg);
 }
-/* void FileAccess::rewind( ) */
+/* void FileAccess::Rewind() */
