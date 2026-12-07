@@ -341,4 +341,5 @@ void Assembler::RunProgramInEmulator()
 	// no errors, print emulation.
 	m_emul.RunProgram();
 }
+/* void Assembler::RunProgramInEmulator() */
 
