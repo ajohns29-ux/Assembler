@@ -31,7 +31,6 @@ Instruction::Instruction()
 {
 	// default value for instruction variables.
 	m_NumOpCode = 0;
-	m_type = ST_Comment;
 	m_IsNumericOperand1 = false;
 	m_Operand1Value = 0;
 }
@@ -80,7 +79,7 @@ NAME
 
 SYNOPSIS
 
-	Instruction::InstructionType Instruction::ParseInstruction( string a_line )
+	Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 
 	a_line -> the current line to be parsed.
 
@@ -106,7 +105,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	}
 
 	// allow opcode case non sensitivity.
-	for (char& c : m_OpCode)
+	for (char &c : m_OpCode)
 	{
 		c = tolower(static_cast<unsigned char>(c));
 	}
@@ -268,7 +267,7 @@ Instruction::InstructionType Instruction::ParseInstruction(string a_line)
 	return ST_MachineLanguage;
 
 }
-/* Instruction::InstructionType Instruction::ParseInstruction( string a_line ) */
+/* Instruction::InstructionType Instruction::ParseInstruction(string a_line) */
 
 
 
@@ -283,9 +282,9 @@ NAME
 
 SYNOPSIS
 
-	string Instruction::RemoveComment(const string& a_line)
+	string Instruction::RemoveComment(const string &a_line)
 
-	&a_line -> current instruction that may have a comment.
+	a_line -> current instruction that may have a comment.
 
 DESCRIPTION
 
@@ -297,7 +296,7 @@ RETURNS
 
 */
 /**/
-string Instruction::RemoveComment(const string& a_line)
+string Instruction::RemoveComment(const string &a_line)
 {
 	// find the position of the semicolon.
 	size_t pos = a_line.find(';');
@@ -312,7 +311,7 @@ string Instruction::RemoveComment(const string& a_line)
 	string temp = a_line;
 	return temp.erase(pos);
 }
-/* string Instruction::RemoveComment(const string& a_line) */
+/* string Instruction::RemoveComment(const string &a_line) */
 
 
 
@@ -327,13 +326,13 @@ NAME
 
 SYNOPSIS
 
-	bool Instruction::ParseLine(string a_line, string &a_label, string& a_opcode, string& a_operand1, string &a_operand2)
+	bool Instruction::ParseLine(string a_line, string &a_label, string &a_opcode, string &a_operand1, string &a_operand2)
 
 	a_line -> current line of instruction.
-	&a_label -> variable to store the label of the instruction.
-	&a_opcode -> variable to store the opcode of the instruction.
-	&a_operand1 -> variable to store the first operand of the instruction.
-	&a_operand2 -> variable to store the seconds operand of the instruction.
+	a_label -> variable to store the label of the instruction.
+	a_opcode -> variable to store the opcode of the instruction.
+	a_operand1 -> variable to store the first operand of the instruction.
+	a_operand2 -> variable to store the seconds operand of the instruction.
 
 DESCRIPTION
 
@@ -345,7 +344,7 @@ RETURNS
 
 */
 /**/
-bool Instruction::ParseLine(string a_line, string& a_label, string& a_opcode, string& a_operand1, string& a_operand2)
+bool Instruction::ParseLine(string a_line, string &a_label, string &a_opcode, string &a_operand1, string &a_operand2)
 {
 	// Replace commas with blanks. 
 	replace(a_line.begin(), a_line.end(), ',', ' ');
@@ -372,7 +371,7 @@ bool Instruction::ParseLine(string a_line, string& a_label, string& a_opcode, st
 	// return whether or not any extra characters were present after operand2
 	return extra == "";
 }
-/* bool Instruction::ParseLine(string a_line, string &a_label, string& a_opcode, string& a_operand1, string &a_operand2 ) */
+/* bool Instruction::ParseLine(string a_line, string &a_label, string& a_opcode, string& a_operand1, string &a_operand2) */
 
 
 
@@ -387,9 +386,9 @@ NAME
 
 SYNOPSIS
 
-	int Instruction::LocationNextInstruction( int a_loc )
+	int Instruction::LocationNextInstruction(int a_loc)
 
-	a_loc -> The current location of the instruction
+	a_loc -> The current location of the instruction.
 
 DESCRIPTION
 
@@ -403,13 +402,13 @@ RETURNS
 /**/
 int Instruction::LocationNextInstruction(int a_loc)
 {		
-	// if define constant, allocate space 
+	// if define constant, allocate space.
 	if (m_OpCode == "ds")
 	{
 		return a_loc + m_Operand1Value;
 	}
 
-	// if org, go to address
+	// if org, go to address.
 	if (m_OpCode == "org")
 	{
 		if(m_IsNumericOperand1)
@@ -422,22 +421,49 @@ int Instruction::LocationNextInstruction(int a_loc)
 		}
 	}
 
-	// if else, plus 1
+	// if else, plus 1.
 	return a_loc + 1;
 }
-/* int Instruction::LocationNextInstruction( int a_loc ) */
+/* int Instruction::LocationNextInstruction(int a_loc) */
 
 
 
 
 
-static string OperandField(const string& a_operand, SymbolTable& a_symtab)
+
+/**/
+/*
+
+NAME
+
+	OperandField()
+
+SYNOPSIS
+
+	static string OperandField(const string &a_operand, SymbolTable &a_symtab)
+
+	a_operand -> the operand that is getting a translation. 
+	a_symtab -> symbol table object to have access to the assemblers symbol table.
+
+DESCRIPTION
+
+	This function is a helper function to determine the contents of an operand and helps translate the operands from assembler code to machine language.
+
+RETURNS
+
+	Returns a string of the correctly formated operand for machine language.
+
+*/
+/**/
+static string OperandField(const string &a_operand, SymbolTable &a_symtab)
 {
+	// if the operand is empty, operand field is all zeros.
 	if (a_operand.empty())
 	{
 		return "00000";
 	}
 	
+	// if operand is not in the symbol table, record an error and return contents as all question marks.
 	int location = 0;
 	if (!a_symtab.LookupSymbol(a_operand, location))
 	{
@@ -445,13 +471,16 @@ static string OperandField(const string& a_operand, SymbolTable& a_symtab)
 		return "?????";
 	}
 	
+	// if the symbol was multiply defined, it is replaced with all question marks. 
 	if (location == SymbolTable::multiplyDefinedSymbol)
 	{
-		return "?????";   // the multiply defined error is reported separately
+		return "?????";  
 	}
 	
+	// operand is good, fill location to 5 characters.
 	return format("{:05}", location);
 }
+/* static string OperandField(const string &a_operand, SymbolTable &a_symtab) */
 
 
 
@@ -467,9 +496,9 @@ NAME
 
 SYNOPSIS
 
-	long long Instruction::FindContents( SymbolTable &a_symtab )
+	string Instruction::FindContents(SymbolTable &a_symtab)
 
-	a_symtab -> the symbol table of a given assembler
+	a_symtab -> the symbol table of a given assembler.
 
 DESCRIPTION
 
@@ -477,13 +506,13 @@ DESCRIPTION
 
 RETURNS
 
-	Returns the contents of the program as a long long.
+	Returns the contents of the program as a string.
 
 */
 /**/
-string Instruction::FindContents(SymbolTable& a_symtab)
+string Instruction::FindContents(SymbolTable &a_symtab)
 {
-	// if current instruction is defining a constant just return the value of the constant
+	// if current instruction is defining a constant return '?' if not numeric and return the operand value otherwise.
 	if (m_OpCode == "dc")
 	{
 		if(!m_IsNumericOperand1)
@@ -493,6 +522,7 @@ string Instruction::FindContents(SymbolTable& a_symtab)
 		return format("{:012}", m_Operand1Value);
 	}
 
+	// if the opCode in machine language format is a valid number, store it in string variable, otherwise it is '?'.
 	string opCodeField = "";
 	
 	if(m_NumOpCode > 0)
@@ -504,9 +534,10 @@ string Instruction::FindContents(SymbolTable& a_symtab)
 		opCodeField = "??";
 	}
 	
+	// return three parts combined together, opcode, operand1, operand2.
 	return opCodeField + OperandField(m_Operand1, a_symtab) + OperandField(m_Operand2, a_symtab);
 }
-/* 	long long Instruction::FindContents( SymbolTable &a_symtab) */
+/* 	string Instruction::FindContents( SymbolTable &a_symtab) */
 
 
 
