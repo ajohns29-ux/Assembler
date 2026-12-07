@@ -1,6 +1,3 @@
-//
-//		Implementation of the symbol table class.  This is the format I want for commenting functions.
-//
 #include "stdafx.h"
 #include "SymTab.h"
 
@@ -11,7 +8,7 @@ NAME
 
 SYNOPSIS
 
-    void SymbolTable::AddSymbol( const string &a_symbol, int a_loc )
+    void SymbolTable::AddSymbol(const string &a_symbol, int a_loc)
 
     a_symbol -> The name of the symbol to be added to the symbol table.
     a_loc -> the location to be associated with the symbol.
@@ -22,15 +19,15 @@ DESCRIPTION
 
 RETURNS
 
-    No return value
+    No return value.
 
 */
-void SymbolTable::AddSymbol(const string& a_symbol, const int a_loc)
+void SymbolTable::AddSymbol(const string &a_symbol, const int a_loc)
 {
     // Add the symbol and location into the map
     m_symbolTable[a_symbol] = a_loc;
 }
-/* void SymbolTable::AddSymbol( const string &a_symbol, int a_loc ) */
+/* void SymbolTable::AddSymbol(const string &a_symbol, int a_loc) */
 
 
 
@@ -51,7 +48,7 @@ DESCRIPTION
 
 RETURNS
 
-    No return value
+    No return value.
 
 */
 void SymbolTable::DisplaySymbolTable()
@@ -68,9 +65,8 @@ void SymbolTable::DisplaySymbolTable()
         symbolNumber++;
     }
 
-    // Add the press to enter to continue
+    // create divider before translation is printed
     cout << string(50, '_') << endl;
-
     cout << endl << "Press Enter to continue...";
     string userInput;
     getline(cin, userInput);
@@ -88,10 +84,10 @@ NAME
 
 SYNOPSIS
 
-    bool SymbolTable::LookupSymbol( const string &a_symbol, int &a_loc )
+    bool SymbolTable::LookupSymbol(const string &a_symbol, int &a_loc)
 
-    &a_symbol -> the symbol that is going to be looked up
-    &a_loc -> the location that the symbol is found in
+    a_symbol -> the symbol that is going to be looked up.
+    a_loc -> the location that the symbol is found in.
 
 DESCRIPTION
 
@@ -102,9 +98,9 @@ RETURNS
     Returns true if the symbol exists, returns false if it does not.
 
 */
-bool SymbolTable::LookupSymbol(const string& a_symbol, int& a_loc)
+bool SymbolTable::LookupSymbol(const string &a_symbol, int &a_loc)
 {
-    // iterate through symbol table 
+    // iterate through symbol table, and if symbol is found set its location into argument.
     auto p = m_symbolTable.find(a_symbol);
     if (p == m_symbolTable.end())
     {
