@@ -21,7 +21,7 @@ class FileAccess
         ~FileAccess();
     
         // Get the next line from the source file and returns true if there is one.
-        bool GetNextLine(string& a_line);
+        bool GetNextLine(string &a_line);
     
         // Put the file pointer back to the beginning of the file.
         void Rewind();
